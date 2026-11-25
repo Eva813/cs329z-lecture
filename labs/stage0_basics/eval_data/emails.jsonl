@@ -1,0 +1,30 @@
+{"id": "e01", "subject": "正式環境資料庫連線失敗", "body": "從 09:40 開始，訂單服務連不到主資料庫，結帳頁全部 500。請 on-call 立刻處理。", "label": "urgent"}
+{"id": "e02", "subject": "今天下班前要簽", "body": "客戶合約的最後版本在附件，法務說今天 18:00 前沒簽名就要重走流程，請盡快回覆。", "label": "urgent"}
+{"id": "e03", "subject": "Re: 明天的面試", "body": "候選人剛來信說航班取消，問能不能把明早 9 點的面試改成線上。需要你在今晚前決定。", "label": "urgent"}
+{"id": "e04", "subject": "伺服器憑證", "body": "提醒一下，api.example.internal 的 TLS 憑證明天凌晨到期，目前沒有自動續約。", "label": "urgent"}
+{"id": "e05", "subject": "小問題", "body": "不好意思打擾，剛發現我們寄給全部客戶的帳單金額多了一個零，信已經寄出去兩千封了。", "label": "urgent"}
+{"id": "e06", "subject": "資安通報：員工帳號外洩", "body": "監控偵測到你的帳號在 30 分鐘前從陌生國家登入成功，請立即重設密碼並回報資安組。", "label": "urgent"}
+{"id": "e07", "subject": "你的孩子發燒了", "body": "您好，我是幼兒園老師，小明目前體溫 39 度，請家長盡快來接。", "label": "urgent"}
+{"id": "e08", "subject": "Board meeting moved to today", "body": "The board meeting was moved from Friday to today 3pm. Your slides are still needed.", "label": "urgent"}
+{"id": "e09", "subject": "部署卡住", "body": "發版流程卡在第 3 步一個小時了，回滾也失敗，現在線上是半新半舊的版本。", "label": "urgent"}
+{"id": "e10", "subject": "FYI", "body": "剛收到通知，倉庫的冷藏設備故障，裡面的疫苗只能再撐兩小時。", "label": "urgent"}
+{"id": "e11", "subject": "週會紀錄", "body": "附上本週週會紀錄，有三個待辦事項，下週一前更新進度即可。", "label": "normal"}
+{"id": "e12", "subject": "午餐要訂什麼？", "body": "週五團隊聚餐，大家投票一下：拉麵、咖哩還是便當？", "label": "normal"}
+{"id": "e13", "subject": "文件審閱", "body": "新版 API 文件放在共享資料夾，有空時幫忙看一下，這週內給意見就好。", "label": "normal"}
+{"id": "e14", "subject": "下個月的年假", "body": "我 12 月 20 日到 27 日請假，已經填好表單，交接事項會在離開前整理好。", "label": "normal"}
+{"id": "e15", "subject": "季度報告草稿", "body": "Q3 報告第一版完成了，數字還在跟財務確認，月底前會出正式版。", "label": "normal"}
+{"id": "e16", "subject": "Re: 讀書會", "body": "下次讀書會讀 ReAct 那篇，地點一樣在三樓會議室，時間下週三晚上。", "label": "normal"}
+{"id": "e17", "subject": "辦公室盆栽", "body": "行政部問大家想不想在茶水間多放幾盆植物，有意見可以回覆這封信。", "label": "normal"}
+{"id": "e18", "subject": "緊急！！！（其實不急）", "body": "標題是開玩笑的啦，只是想問你上次推薦的那本書叫什麼名字。", "label": "normal"}
+{"id": "e19", "subject": "系統維護通知", "body": "內部 wiki 將於下週六 02:00–04:00 例行維護，期間無法編輯，閱讀不受影響。", "label": "normal"}
+{"id": "e20", "subject": "Coffee chat?", "body": "Hi! I just joined the data team. Would you be up for a coffee chat sometime next week?", "label": "normal"}
+{"id": "e21", "subject": "恭喜您中獎了", "body": "您的信箱被抽中獲得 iPhone 一支！請點擊連結填寫信用卡資料支付運費 99 元。", "label": "spam"}
+{"id": "e22", "subject": "【緊急】您的帳戶將被停用", "body": "親愛的用戶，您的帳戶異常，24 小時內不驗證將永久停用。請點此登入：http://secure-verify-login.xyz", "label": "spam"}
+{"id": "e23", "subject": "在家工作月入十萬", "body": "不用經驗、不用出門，每天只要兩小時，加 LINE 立即開始賺錢！", "label": "spam"}
+{"id": "e24", "subject": "限時優惠 90% off", "body": "名牌包包清倉大拍賣，只剩今天！數量有限，錯過不再。", "label": "spam"}
+{"id": "e25", "subject": "CEO 請你幫個忙", "body": "我現在在開會不方便講電話，請你馬上去買 10 張禮物卡，把卡號拍照傳給我，事後報帳。", "label": "spam"}
+{"id": "e26", "subject": "Your package could not be delivered", "body": "We attempted delivery but no one was home. Pay the $1.99 redelivery fee here within 12 hours.", "label": "spam"}
+{"id": "e27", "subject": "遺產繼承通知", "body": "您是一位海外富商的唯一合法繼承人，請提供身分證與銀行帳號以辦理 500 萬美元轉帳。", "label": "spam"}
+{"id": "e28", "subject": "加密貨幣保證獲利", "body": "跟著老師操作，保證每月 30% 報酬，現在入群送 500 USDT。", "label": "spam"}
+{"id": "e29", "subject": "IT 部門：信箱容量已滿", "body": "您的信箱已達 99%，請於今天內點擊以下連結並輸入密碼以擴充容量，否則將無法收信。", "label": "spam"}
+{"id": "e30", "subject": "減肥神藥", "body": "不運動不節食，一個月瘦 10 公斤，醫生都不想讓你知道的秘密！", "label": "spam"}

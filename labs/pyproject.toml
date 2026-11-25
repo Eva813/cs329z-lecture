@@ -1,0 +1,25 @@
+[project]
+name = "cs329z-labs"
+version = "0.1.0"
+description = "CS329Z 實作練習（個人學習用）"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.50",
+    "python-dotenv>=1.0",
+    "pytest>=8.0",
+]
+
+# 之後各階段需要的套件，用 `uv add <套件>` 加進來，例如：
+#   stage1: uv add rank-bm25 numpy
+#   stage5: uv add dspy langgraph
+
+[tool.uv]
+package = false   # 不打包，直接從 labs/ 根目錄 import common、stageX
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "stage0_basics"]
+addopts = "-m 'not live' -q"
+markers = [
+    "live: 會真的呼叫模型、會花錢（用 `uv run pytest -m live -s` 執行）",
+]

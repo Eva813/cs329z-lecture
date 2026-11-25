@@ -8,3 +8,10 @@ __pycache__/
 
 # Python 虚拟环境
 .venv/
+
+# 實作練習（labs/）：這個 repo 是 public fork，以下內容不可推上去
+.env
+.lm_cache/
+runs/
+labs/hw/
+.pytest_cache/
