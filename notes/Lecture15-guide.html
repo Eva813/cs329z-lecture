@@ -1,0 +1,1113 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lecture 15 導讀</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 窄欄閱讀稿 + 左側頁碼欄（像講義旁註），段落導覽固定在頂部 */
+:root{
+  --paper:#f5f6f8; --sheet:#ffffff; --ink:#1a2130; --muted:#5b6475; --rule:#dde1e8;
+  --cardinal:#8c1515; --cardinal-soft:#f6e9e9; --link:#1d5c8f; --chip:#eef1f5; --key:#b5650d; --key-soft:#fbf0e2;
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12151b; --sheet:#1a1e26; --ink:#e6e9ef; --muted:#9aa3b3; --rule:#2c323d;
+  --cardinal:#e07a7a; --cardinal-soft:#2e1d20; --link:#7db5e3; --chip:#232934; --key:#e8a55a; --key-soft:#2d2318; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12151b; --sheet:#1a1e26; --ink:#e6e9ef; --muted:#9aa3b3; --rule:#2c323d;
+  --cardinal:#e07a7a; --cardinal-soft:#2e1d20; --link:#7db5e3; --chip:#232934; --key:#e8a55a; --key-soft:#2d2318; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cardinal);outline-offset:2px;border-radius:4px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;line-height:1.3}
+
+header.top{padding-block:40px 20px}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;color:var(--cardinal);text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,40px);margin:.2em 0 .3em;font-weight:800}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+
+.howto{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin-top:22px;display:grid;gap:10px}
+.howto h2{font-size:17px;margin:0}
+.howto ul{margin:0;padding-left:1.2em;color:var(--ink)}
+.howto li{margin:2px 0}
+.linkmode{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;border:0;background:transparent;color:var(--muted);padding:4px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--cardinal);color:var(--sheet)}
+
+.best{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.best a{display:block;text-decoration:none;background:var(--cardinal-soft);border-radius:8px;padding:12px 14px;color:var(--ink);min-width:0}
+.best a small{display:block;font-family:var(--f-mono);font-size:12px;color:var(--cardinal)}
+.best a span{font-weight:700}
+
+nav.parts{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);
+  margin-top:28px;padding-block:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.parts a{flex:none;font-size:13.5px;text-decoration:none;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:3px 12px;background:var(--sheet)}
+nav.parts a:hover{color:var(--cardinal);border-color:var(--cardinal)}
+
+section.part{margin-top:40px}
+.part-head{display:grid;gap:4px;margin-bottom:14px}
+.part-head .no{font-family:var(--f-mono);font-size:12.5px;color:var(--cardinal);letter-spacing:.06em}
+.part-head h2{font-size:clamp(22px,3.6vw,28px);margin:0}
+.part-head p{margin:0;color:var(--muted);max-width:64ch}
+
+.slide{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding-block:18px;border-top:1px solid var(--rule)}
+.pg{font-family:var(--f-mono);font-size:13px;text-decoration:none;color:var(--muted);line-height:1.4;padding-top:3px}
+.pg b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.pg:hover b{color:var(--cardinal)}
+.pg i{font-style:normal;font-size:11.5px}
+.body{min-width:0}
+.body h3{margin:0;font-size:18px;font-weight:700;line-height:1.45;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.body h3 .en{font-family:var(--f-mono);font-size:13px;font-weight:400;color:var(--muted)}
+.key{font-size:11.5px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:4px;padding:1px 7px;letter-spacing:.04em}
+.img-only{font-size:11.5px;color:var(--muted);border:1px dashed var(--rule);border-radius:4px;padding:0 6px}
+.body ul{margin:8px 0 0;padding-left:1.15em}
+.body li{margin:3px 0}
+.body p{margin:8px 0 0}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.terms span{font-size:13px;background:var(--chip);border-radius:5px;padding:1px 8px;color:var(--ink)}
+.terms span em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-right:5px}
+.reads{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px}
+.reads::before{content:"對應閱讀";font-size:12px;color:var(--cardinal);font-weight:700;letter-spacing:.04em;padding-top:2px}
+.reads a{text-decoration-thickness:1px;text-underline-offset:3px}
+.reads .none{color:var(--muted)}
+
+.example{margin-top:10px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-size:14.5px;overflow-x:auto}
+.example .row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding-block:3px}
+.example .lab{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.ok{color:#2f7a3d}
+.bad{color:var(--cardinal)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ok{color:#7fcf8c}}
+:root[data-theme="dark"] .ok{color:#7fcf8c}
+
+.tbl{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:500}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+.flow span{background:var(--chip);border-radius:6px;padding:3px 10px}
+.flow i{font-style:normal;color:var(--muted)}
+
+.gloss{margin-top:48px}
+.gloss h2{font-size:26px;margin:0 0 6px}
+.gloss td:first-child{font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+
+@media (max-width:560px){
+  .slide{grid-template-columns:1fr;gap:6px}
+  .pg{display:flex;gap:8px;align-items:baseline}
+  .pg b{display:inline}
+  .example .row{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<style>
+pre.code{margin:10px 0 0;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-family:var(--f-mono);font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre}
+pre.code .c{color:var(--muted)}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Stanford CS 329Z · Lecture 15 · 88 頁</div>
+  <h1>LLM-as-Judge &amp; Evaluation Infrastructure 中文導讀</h1>
+  <p class="lede">逐頁整理重點、翻譯術語，並標出每頁對應本站哪篇已翻譯的文章。上一講（Lecture 13）把 agent 基準拆成<b>題目、環境、驗證</b>三塊；這一講把鏡頭拉近到最後那一格「驗證」：有哪幾種評分器（程式、人類、LM 評審）、各自什麼時候用；LM 評審從「取代 ROUGE」一路走到「自己當 agent 去翻工作區」的發展史；評審有哪些固定方向的偏差、怎麼校正；最後是 agent 每次跑結果都不一樣時，分數該怎麼報（pass@k 與 pass^k）。投影片多為論文圖表，本導讀已看過每張圖，把圖中內容整理出來。</p>
+  <div class="meta">
+    <span>講者 <b>Diyi Yang、Michael Ryan、John Yang</b></span>
+    <span>日期 <b>11/9（第 8 週）</b></span>
+    <span>原檔 <a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf" target="_blank" rel="noopener">lecture15.pdf ↗</a></span>
+  </div>
+
+  <div class="howto">
+    <h2>怎麼用這頁</h2>
+    <ul>
+      <li>左側的<b>頁碼</b>可直接跳到官方 PDF 的那一頁。合併的卡片會跳到範圍的第一頁。</li>
+      <li>標了 <span class="key">重點</span> 的頁面是整講的核心，時間不夠時先讀這些。</li>
+      <li>標了 <span class="img-only">圖片頁</span> 的頁面幾乎沒有可抽取的文字，內容是從投影片圖片判讀的；字太小讀不清的數字不轉述，請看原頁。</li>
+      <li>PART 3 的十篇論文每篇都照「動機 → 方法 → 發現」三頁排列，導讀把每篇合成一張卡。</li>
+      <li>p.3、12、24、26、36、54、69、83 是只有標題的章節分隔頁，已由 PART 的頁碼範圍涵蓋，不另做卡片。</li>
+      <li>PART 2 最後有一張 <a href="#practice">補充卡：實務上怎麼分工</a>，不是投影片內容，是把 p.13–23 和 PART 3–5 的論文整理成可直接套用的判斷步驟，複習時可先讀這張。</li>
+      <li>p.72–74 的標題下文字是從 Agent-as-a-Judge（p.65–66）複製過來的殘留，和頁面上的圖表無關，導讀依圖表內容整理。</li>
+    </ul>
+    <div class="linkmode">
+      <span>譯文連結指向：</span>
+      <span class="seg" role="group" aria-label="譯文連結指向">
+        <button type="button" id="mode-online" data-mode="online" aria-pressed="true">線上 cs.xuyili.com</button>
+        <button type="button" id="mode-local" data-mode="local" aria-pressed="false">本地 127.0.0.1:8329</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="best">
+    <a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener"><small>必讀 · 三類評分器、pass@k 與 pass^k，p.8 直接引用</small><span>Demystifying evals for AI agents</span></a>
+    <a class="rd" data-slug="Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023" href="https://cs.xuyili.com/reading/Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023.html" target="_blank" rel="noopener"><small>必讀 · PART 3 的核心論文（p.45–48）</small><span>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</span></a>
+    <a class="rd" data-slug="Ryan2026_AutoMetrics_ICLR2026" href="https://cs.xuyili.com/reading/Ryan2026_AutoMetrics_ICLR2026.html" target="_blank" rel="noopener"><small>推薦 · PART 4「怎麼做出和人類一致的評審」（p.79–81）</small><span>AutoMetrics</span></a>
+  </div>
+</header>
+
+<nav class="parts" aria-label="段落">
+  <a href="#essence">本講精華</a>
+  <a href="#part0">0 封面與大綱</a>
+  <a href="#part1">1 動機</a>
+  <a href="#part2">2 評分器類型</a>
+  <a href="#part3">3 LM 評審</a>
+  <a href="#part4">4 偏差與驗證</a>
+  <a href="#part5">5 非決定性</a>
+  <a href="#glossary">術語表</a>
+</nav>
+
+<!-- ============ ESSENCE ============ -->
+<section class="part" id="essence">
+  <div class="part-head">
+    <span class="no">複習入口 · 導讀整理，非投影片內容</span>
+    <h2>本講精華</h2>
+    <p>最核心的是<a href="#practice">評分器怎麼分工</a>（PART 2 最後的補充卡）。除此之外，下面五件事最值得記住，依實用程度排列。</p>
+  </div>
+
+  <article class="slide">
+    <span class="pg"><b>精華</b><i>全講</i></span>
+    <div class="body">
+    <h3>分工以外的五個重點 <span class="en">Key takeaways</span> <span class="key">重點</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th>重點</th><th>為什麼</th><th>實務上怎麼做</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. 評分器本身也會錯</b><br><small>p.8、p.16</small></td><td>分數是「agent 加上評分器」一起產生的。偽陽性灌水、偽陰性壓分。Demystifying evals 的例子：Opus 4.5 在 CORE-Bench 上因評分器 bug，分數從 42% 變 95%</td><td>分數突然大漲或大跌，先查評分器，再下結論說 agent 變強或變弱</td></tr>
+        <tr><td><b>2. 偏差不會因為多跑幾次就平均掉</b><br><small>p.82</small></td><td>隨機誤差靠多跑幾次平均掉；位置、長度、自我偏好永遠往同一邊歪</td><td>固定檢查清單：兩種順序都跑、做長度控制、評審和被評 agent 用不同模型</td></tr>
+        <tr><td><b>3. 給評審看什麼，比換哪個評審模型更重要</b><br><small>p.59、p.64–66</small></td><td>WebVoyager 的評審看到的截圖從 1 張增加到完整軌跡，一致率從 75% 升到 85%；Agent-as-a-Judge 自己翻工作區，從約 70% 升到約 90%</td><td>評 agent 時給完整軌跡或工作區，不要只給最終答案</td></tr>
+        <tr><td><b>4. 評審拿去訓練，agent 就會鑽漏洞</b><br><small>p.37、p.55、p.75</small></td><td>同一個評審可評測也可當獎勵，當獎勵時偏差會被放大利用。AlpacaEval 裡，同一個模型只是被要求寫得更冗長，勝率就從 22.9 升到 64.3</td><td>拿評審當獎勵前，先校準、先處理偏差</td></tr>
+        <tr><td><b>5. 報分數要寫清楚 k 和 n</b><br><small>p.87–88</small></td><td>平均會藏住「每次都像丟硬幣」還是「有些題永遠過、有些永遠不過」</td><td>可以重試、並有機制挑出好結果的情境用 pass@k；agent 行動會直接影響真實世界的情境用 pass^k；一律附上 k 和 n</td></tr>
+      </tbody>
+    </table></div>
+    <p>補充：<b>逐一打分 vs. 成對比較</b>（p.52）。逐一打分容易判不出差異，成對比較分得出高下，但會引入位置偏差，回到第 2 點的對策。</p>
+    <p>PART 3 的十篇論文主要在說明這些結論怎麼被發現，複習時看各卡片的「發現」那一行即可。</p>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（必讀）</a></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ PART 0 ============ -->
+<section class="part" id="part0">
+  <div class="part-head">
+    <span class="no">PART 0 · p.1–2</span>
+    <h2>封面與大綱</h2>
+    <p>評測三講的第二講，接續 Lecture 13 的基準設計。</p>
+  </div>
+
+  <article class="slide" id="p1">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=1" target="_blank" rel="noopener"><b>1–2</b></a>
+    <div class="body">
+    <h3>封面與本講路線圖 <span class="en">LLM-as-Judge &amp; Evaluation Infrastructure / Roadmap</span></h3>
+    <div class="flow"><span>動機<br><small>7 分</small></span><i>→</i><span>評分器類型<br><small>13 分</small></span><i>→</i><span>LM 評審<br><small>35 分</small></span><i>→</i><span>偏差與驗證<br><small>20 分</small></span><i>→</i><span>處理非決定性<br><small>5 分</small></span></div>
+    <ul>
+      <li>一句話摘要：上一講談的是 agent 基準的高層概念與最佳實踐；這一講深入「驗證」的細節：有哪些一般做法、各自怎麼運作，以及怎麼確保驗證結果<b>可靠又客觀</b>。</li>
+      <li>投影片的大綱項目排列順序和實際講課順序不同，上面的流程照講課順序排。</li>
+    </ul>
+    <div class="terms"><span><em>LLM-as-a-Judge / LM-as-a-Judge</em>LLM 評審（用語言模型當評分者）</span><span><em>verification</em>驗證</span><span><em>evaluation infrastructure</em>評測基礎設施</span></div>
+    <div class="reads"><span class="none">大綱頁，無對應文章</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ PART 1 ============ -->
+<section class="part" id="part1">
+  <div class="part-head">
+    <span class="no">PART 1 · p.3–11 · 7 分</span>
+    <h2>動機：為什麼「驗證」值得一整講</h2>
+    <p>程式檢查很好用，但很多任務沒有唯一解；評分器本身也會錯；agent 每次跑結果不同。這三個問題分別對應後面的 PART 2–5。</p>
+  </div>
+
+  <article class="slide" id="p4">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=4" target="_blank" rel="noopener"><b>4–5</b></a>
+    <div class="body">
+    <h3>回顧：任務定義的三個組成 <span class="en">Recall: the 3 components of a benchmark's task formulation</span></h3>
+    <p>沿用 Lecture 13 的那張流程圖：</p>
+    <div class="flow"><span>題目敘述<br><small>描述要做什麼</small></span><i>→</i><span>Agent<br><small>讀題</small></span><i>⇄</i><span>環境<br><small>終端機／瀏覽器／模擬器／真實世界</small></span><i>→</i><span>提交</span><i>→</i><span>驗證<br><small>單元／端到端測試、評分準則、偏好</small></span></div>
+    <ul>
+      <li>圖中的題目例子：使用者跑了一條 <code>ffmpeg … scale=1280:720</code> 指令，預期輸出 1280×720，但影片卻是 1920×1080，請 agent 去 <code>parse_args.py</code> 查查看。</li>
+      <li>p.5 是同一張圖，把最右邊的<b>驗證</b>框起來：本講只談這一格，最後輸出「通過／失敗」。</li>
+    </ul>
+    <div class="terms"><span><em>task formulation</em>任務定義</span><span><em>problem statement</em>題目敘述</span><span><em>rubric</em>評分準則</span></div>
+    <div class="reads"><span class="none">回顧頁。框架出自 Lecture 13，見本站 Lecture 13 導讀</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p6">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=6" target="_blank" rel="noopener"><b>6</b></a>
+    <div class="body">
+    <h3>最常見的驗證：把預期行為寫成程式檢查 <span class="en">Encode expected behavior as deterministic checks</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th>任務</th><th>基準</th><th>用程式檢查什麼</th></tr></thead>
+      <tbody>
+        <tr><td>找一個事實</td><td>BrowseComp</td><td><code>answer == gold</code>，答案等於標準答案</td></tr>
+        <tr><td>修一個 bug</td><td>SWE-bench</td><td><code>pytest</code> 全部通過</td></tr>
+        <tr><td>下一張訂單</td><td>τ-bench</td><td>訂單是否出現在 <code>orders.db</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>投影片最後丟出問題：「只用程式檢查就夠了嗎？」下一頁回答：不夠。</p>
+    <div class="terms"><span><em>deterministic check</em>決定性檢查（同樣輸入永遠得到同樣結果）</span><span><em>unit test</em>單元測試</span></div>
+    <div class="reads"><a class="rd" data-slug="Jimenez2024_SWE-bench_ICLR2024" href="https://cs.xuyili.com/reading/Jimenez2024_SWE-bench_ICLR2024.html" target="_blank" rel="noopener">SWE-bench（本頁例子）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p7">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=7" target="_blank" rel="noopener"><b>7</b></a>
+    <div class="body">
+    <h3>很多 agent 任務沒有唯一正解 <span class="en">Many agent tasks don't have deterministic, singular solutions</span></h3>
+    <p>投影片畫了一條光譜：左端是「可用程式判定」（找事實、修 bug），右端是「抽象、需要判斷」（寫論文、提升程式可讀性、做出一部好電視劇）。越往右，單元測試越抓不到下列四件事：</p>
+    <ul>
+      <li><b>多個正確答案</b>：除了標準答案以外，還有其他也對的解。</li>
+      <li><b>過程</b>：不只看結果，還要看 agent 怎麼做到的。</li>
+      <li><b>品質</b>：不只看對不對，還要看好不好。</li>
+      <li><b>部分分數</b>：不只是通過／失敗，做到一半也該有分。</li>
+    </ul>
+    <div class="terms"><span><em>partial credit</em>部分分數</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（必讀，談評分器選型）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p8">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=8" target="_blank" rel="noopener"><b>8</b></a>
+    <div class="body">
+    <h3>評分器校準不好，分數會被灌水或壓低 <span class="en">A miscalibrated grader may artificially deflate or inflate benchmark scores</span> <span class="key">重點</span></h3>
+    <p>用混淆矩陣看「評分器判定」和「實際對錯」的四種組合，兩個錯誤格各舉一個真實例子：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>實際 ＼ 評分器判定</th><th>正確</th><th>錯誤</th></tr></thead>
+      <tbody>
+        <tr><td><b>實際正確</b></td><td>真陽性</td><td><b>偽陰性</b>：在 τ²-bench 上，Claude Opus 4.5 找到比題目預設更好的解法，但評分器沒考慮到，判為失敗（Anthropic 部落格）。分數被<b>壓低</b>。</td></tr>
+        <tr><td><b>實際錯誤</b></td><td><b>偽陽性</b>：在 SWE-bench 上，有些修補通過了 F2P 測試，卻會讓沒列入的 P2P 測試失敗（Wang 2025）。分數被<b>灌水</b>。</td><td>真陰性</td></tr>
+      </tbody>
+    </table></div>
+    <p>這頁是整講的出發點：評分器也是一個需要驗證的系統。PART 4 會回到「怎麼確認評審可信」。</p>
+    <div class="terms"><span><em>false positive / false negative</em>偽陽性／偽陰性</span><span><em>F2P (fail-to-pass) test</em>修補前失敗、修補後應通過的測試</span><span><em>P2P (pass-to-pass) test</em>修補前後都應通過的測試（檢查沒弄壞別的）</span><span><em>miscalibrated</em>校準不良</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（本頁直接引用 τ²-bench 例子）</a><a class="rd" data-slug="Zhu2025_Rigorous_Agentic_Benchmarks" href="https://cs.xuyili.com/reading/Zhu2025_Rigorous_Agentic_Benchmarks.html" target="_blank" rel="noopener">Rigorous Agentic Benchmarks（評分器漏洞與分數灌水）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p9">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=9" target="_blank" rel="noopener"><b>9–10</b></a>
+    <div class="body">
+    <h3>Agent 不是決定性的：5 次跑 2 次過，怎麼報？ <span class="en">Agents are non-deterministic. How do you report this outcome?</span> <span class="key">重點</span></h3>
+    <p>同一個任務跑 5 次，結果是 ❌ ✅ ❌ ❌ ✅。三種報法各說了一件事，也各藏了一件事（p.10 加上「藏了什麼」）：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>報法</th><th>這例子的值</th><th>告訴你</th><th>藏住了</th></tr></thead>
+      <tbody>
+        <tr><td>平均</td><td>40%</td><td>每試一次的期望成功率</td><td>是「每次都像丟硬幣」，還是「有些任務永遠過、有些永遠不過」？看不出來</td></tr>
+        <tr><td>至少成功一次</td><td>是</td><td>agent 到底有沒有能力解這題</td><td>運氣和重試成本。重試次數 k 可以無限加大嗎？</td></tr>
+        <tr><td>每次都成功</td><td>否</td><td>能不能放心依賴這個 agent</td><td>差一點就過的情況，以及基礎設施故障。k 越大越趨近 0%</td></tr>
+      </tbody>
+    </table></div>
+    <p>這三種報法後來分別成為「平均成功率」「pass@k」「pass^k」，PART 5 會正式定義（p.84 重複這頁）。</p>
+    <div class="terms"><span><em>non-deterministic</em>非決定性（同輸入可能不同輸出）</span><span><em>rollout / trial</em>一次完整執行／試驗</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（pass@k 與 pass^k 一節）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p11">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=11" target="_blank" rel="noopener"><b>11</b></a>
+    <div class="body">
+    <h3>本講要回答的四組問題 <span class="en">Key questions for setting up reliable, fair verifiers</span></h3>
+    <ul>
+      <li><b>評分器類型</b>：有哪些評分器？各在什麼情況下用？（PART 2）</li>
+      <li><b>LM 評審</b>：什麼時候需要 LM 評審？怎麼設定？（PART 3）</li>
+      <li><b>偏差與驗證判斷</b>：怎麼確定評審的結論值得信任？（PART 4）</li>
+      <li><b>處理非決定性</b>：多次執行的結果不一樣，怎麼把變異算進去？（PART 5）</li>
+    </ul>
+    <div class="terms"><span><em>verifier</em>驗證器</span></div>
+    <div class="reads"><span class="none">大綱頁，無對應文章</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section class="part" id="part2">
+  <div class="part-head">
+    <span class="no">PART 2 · p.12–23 · 13 分</span>
+    <h2>評分器類型：程式、人類、LM 評審</h2>
+    <p>每種評分器都用「是什麼 → 常見例子 → 缺點」三頁介紹，最後一頁講怎麼組合。</p>
+  </div>
+
+  <article class="slide" id="p13">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=13" target="_blank" rel="noopener"><b>13</b></a>
+    <div class="body">
+    <h3>三種評分器的取捨 <span class="en">Grader Types</span> <span class="key">重點</span></h3>
+    <p>依任務不同，各種評分器在「有意義地分析任務產出」這件事上效果不同，成本也不同：</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>成本</th><th>速度</th><th>可靠</th><th>彈性</th><th>規模</th><th>細膩度</th></tr></thead>
+      <tbody>
+        <tr><td><b>程式</b></td><td>便宜</td><td>快</td><td>是</td><td>低</td><td>高</td><td>低</td></tr>
+        <tr><td><b>人類</b></td><td>昂貴</td><td>慢</td><td>部分</td><td>高</td><td>低</td><td>高</td></tr>
+        <tr><td><b>LM 評審</b></td><td>中等</td><td>快</td><td>部分</td><td>高</td><td>高</td><td>高</td></tr>
+      </tbody>
+    </table></div>
+    <p>每種評分器都可以看兩樣東西：<b>環境的最終狀態</b>（結果），或<b>軌跡</b>（過程）。表面上 LM 評審幾乎全勝，但「可靠：部分」那一格就是 PART 4 整段要處理的問題。</p>
+    <div class="terms"><span><em>grader</em>評分器</span><span><em>final environment state</em>環境最終狀態</span><span><em>trajectory</em>軌跡（agent 的完整動作與觀察紀錄）</span><span><em>nuance</em>細膩度</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（三類評分器的比較）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p14">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=14" target="_blank" rel="noopener"><b>14–15</b></a>
+    <div class="body">
+    <h3>程式評分器 <span class="en">Code Based Graders</span></h3>
+    <p>把決定性的檢查寫成可執行腳本，作用在環境或對話紀錄上。常見檢查：字串／正規表示式比對、單元測試（F2P、P2P）、環境狀態檢查、靜態分析、工具呼叫檢查（有沒有呼叫 X？）。</p>
+    <p>p.15：不同基準的測試檢查的是執行過程的不同部分。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>基準</th><th>檢查對象</th><th>怎麼查</th></tr></thead>
+      <tbody>
+        <tr><td>SWE-bench</td><td>程式碼庫</td><td>跑 repo 自己的 F2P + P2P 測試</td></tr>
+        <tr><td>Terminal-Bench</td><td>程式碼庫</td><td>在容器裡跑該任務專屬的測試</td></tr>
+        <tr><td>OSWorld</td><td>環境</td><td>每題專屬腳本，檢查檔案、設定、應用程式狀態</td></tr>
+        <tr><td>τ-bench</td><td>環境</td><td>比對最終資料庫狀態和預期狀態</td></tr>
+      </tbody>
+    </table></div>
+    <div class="terms"><span><em>regex match</em>正規表示式比對</span><span><em>static analysis</em>靜態分析</span><span><em>tool-call check</em>工具呼叫檢查</span></div>
+    <div class="reads"><a class="rd" data-slug="Jimenez2024_SWE-bench_ICLR2024" href="https://cs.xuyili.com/reading/Jimenez2024_SWE-bench_ICLR2024.html" target="_blank" rel="noopener">SWE-bench</a><a class="rd" data-slug="Xie2024_OSWorld_NeurIPSD&B2024" href="https://cs.xuyili.com/reading/Xie2024_OSWorld_NeurIPSD&B2024.html" target="_blank" rel="noopener">OSWorld</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p16">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=16" target="_blank" rel="noopener"><b>16</b></a>
+    <div class="body">
+    <h3>程式評分的三個限制 <span class="en">Code-oriented grading is not perfect</span></h3>
+    <p>測試只抓得到它寫到的東西，一點也不會多：</p>
+    <ul>
+      <li><b>規定式</b>：測試檢查了某個函式或類別，解法就必須有那個函式或類別，換個寫法就算錯。</li>
+      <li><b>靜態</b>：測試寫好就固定了，不會隨時間演進。</li>
+      <li><b>化約</b>：測試沒涵蓋到的部分，一律被默默當成「通過」。這正是 p.8 偽陽性的來源。</li>
+    </ul>
+    <div class="terms"><span><em>prescriptive</em>規定式</span><span><em>reductive</em>化約的</span></div>
+    <div class="reads"><a class="rd" data-slug="Zhu2025_Rigorous_Agentic_Benchmarks" href="https://cs.xuyili.com/reading/Zhu2025_Rigorous_Agentic_Benchmarks.html" target="_blank" rel="noopener">Rigorous Agentic Benchmarks（測試覆蓋不足的實例）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p17">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=17" target="_blank" rel="noopener"><b>17–18</b></a>
+    <div class="body">
+    <h3>人類評分器 <span class="en">Human Graders</span></h3>
+    <p>由人直接評判成果，適合比較開放的工作。常見做法：領域專家審查、群眾投票（大量非專家）、成對偏好（A 還是 B 比較好）、實際使用（真實使用者和 agent 一起工作後評分）。</p>
+    <p>p.18：不同評測依主題找不同的人：</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>誰評</th><th>怎麼評</th><th>分數</th></tr></thead>
+      <tbody>
+        <tr><td>Chatbot Arena</td><td>匿名群眾</td><td>在兩個匿名模型的回覆之間投票</td><td>票數彙整成 Elo 評分</td></tr>
+        <tr><td>GDPval</td><td>44 種職業的專業人士</td><td>盲測比較模型和人類專家的交付成果</td><td>對專家的勝率</td></tr>
+        <tr><td>Co-Gym（Real）</td><td>帶著自己任務的真實使用者</td><td>在共享工作區和 agent 協作，之後評分</td><td>結果 + 協作過程</td></tr>
+      </tbody>
+    </table></div>
+    <div class="terms"><span><em>pairwise preference</em>成對偏好</span><span><em>crowd vote</em>群眾投票</span><span><em>Elo rating</em>Elo 評分（從兩兩對戰推算的強弱分數）</span><span><em>blind comparison</em>盲測比較</span></div>
+    <div class="reads"><a class="rd" data-slug="Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023" href="https://cs.xuyili.com/reading/Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023.html" target="_blank" rel="noopener">MT-Bench &amp; Chatbot Arena</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p19">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=19" target="_blank" rel="noopener"><b>19</b></a>
+    <div class="body">
+    <h3>人類評分的三個限制 <span class="en">Human voting is a gold standard, but collection takes time</span></h3>
+    <p>人類判斷最貼近現實，是黃金標準，但：</p>
+    <ul>
+      <li><b>昂貴</b>：每出一個新模型就要再找一輪評分者，一次評測要花幾天到幾週。</li>
+      <li><b>意見不一</b>：兩個評分者可能給出不同結論，所以要報告<b>標註者間一致性</b>。</li>
+      <li><b>難以重跑</b>：評分者群和情境會變，結果無法精確重現；互動過的工作階段也無法重播。</li>
+    </ul>
+    <div class="terms"><span><em>gold standard</em>黃金標準</span><span><em>inter-annotator agreement</em>標註者間一致性</span></div>
+    <div class="reads"><a class="rd" data-slug="Tan2024_LLMs_for_Data_Annotation_Survey_EMNLP2024" href="https://cs.xuyili.com/reading/Tan2024_LLMs_for_Data_Annotation_Survey_EMNLP2024.html" target="_blank" rel="noopener">LLMs for Data Annotation（用 LLM 取代人工標註的綜述）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p20">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=20" target="_blank" rel="noopener"><b>20–21</b></a>
+    <div class="body">
+    <h3>LM 評審 <span class="en">LM-as-a-Judge Graders</span></h3>
+    <p>用 LM 代替人類評分者，給它一份評分準則。常見做法：</p>
+    <ul>
+      <li><b>參考答案比對</b>：和標準答案一致嗎？</li>
+      <li><b>評分準則打分</b>：打 1–10 分。</li>
+      <li><b>成對比較</b>：哪個比較好？</li>
+      <li><b>斷言檢查</b>：關於輸出的這句敘述是真的嗎？</li>
+    </ul>
+    <p>p.21：不同基準要求評審做多少「判斷」不一樣，從具體到開放：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>類型</th><th>基準</th><th>評審看到</th><th>評審決定</th></tr></thead>
+      <tbody>
+        <tr><td>具體：對得上嗎</td><td>BrowseComp / HLE</td><td>回覆 + 標準答案</td><td>最終答案是否等價</td></tr>
+        <tr><td>開放式</td><td>MT-Bench</td><td>多輪對話</td><td>打 1–10 分，或二選一</td></tr>
+        <tr><td>偏好</td><td>AlpacaEval</td><td>模型回覆 vs. 參考回覆</td><td>哪個比較好（長度控制勝率）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="terms"><span><em>reference-based</em>參考答案比對</span><span><em>rubric scoring</em>依評分準則打分</span><span><em>assertion</em>斷言</span><span><em>length-controlled win rate</em>長度控制勝率（見 p.75–78）</span></div>
+    <div class="reads"><a class="rd" data-slug="Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023" href="https://cs.xuyili.com/reading/Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023.html" target="_blank" rel="noopener">MT-Bench（必讀）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p22">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=22" target="_blank" rel="noopener"><b>22</b></a>
+    <div class="body">
+    <h3>LM 評審的三個問題 <span class="en">Scales like code, judges like human, but inherits problems of both</span> <span class="key">重點</span></h3>
+    <p>LM 評審像程式一樣能大規模跑，又能像人一樣判斷，但兩邊的問題也一起繼承了：</p>
+    <ul>
+      <li><b>非決定性</b>：同樣輸入可能得到不同結論。對策：跑多個評審或多次取樣。</li>
+      <li><b>有偏差</b>：偏好特定位置、較長的回答、和自己風格相近的答案。怎麼處理？見 PART 4。</li>
+      <li><b>需要校準</b>：評審好不好，完全取決於它和人類判斷的一致程度。本講後面會談怎麼對齊。</li>
+    </ul>
+    <p>這三點就是本講後半的大綱：偏差 → PART 4，校準 → PART 3 各論文的「和人類一致率」與 PART 4 的 AutoMetrics，非決定性 → PART 5。</p>
+    <div class="terms"><span><em>calibration</em>校準</span><span><em>bias</em>偏差</span></div>
+    <div class="reads"><a class="rd" data-slug="Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023" href="https://cs.xuyili.com/reading/Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023.html" target="_blank" rel="noopener">MT-Bench（偏差分析）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p23">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=23" target="_blank" rel="noopener"><b>23</b></a>
+    <div class="body">
+    <h3>小結：組合使用評分器 <span class="en">Summary</span> <span class="key">重點</span></h3>
+    <p>原則：<b>能用程式的地方用程式，必要時才用 LM，人類審慎地用。</b>把多種評分結果彙整的方式：</p>
+    <ul>
+      <li><b>全部要過</b>：測試通過，而且 LM 評分準則也判定程式碼乾淨。</li>
+      <li><b>加權</b>：各項分數加總超過門檻就算過。</li>
+      <li><b>校準</b>：由人類抽查 LM 的判斷，維持兩者的一致。</li>
+    </ul>
+    <p>右側圖表列出各基準用的評分器：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>評分器</th><th>基準</th></tr></thead>
+      <tbody>
+        <tr><td>程式</td><td>SWE-bench、τ-bench、OSWorld</td></tr>
+        <tr><td>LM 評審</td><td>BrowseComp、MT-Bench</td></tr>
+        <tr><td>人類</td><td>Chatbot Arena、Co-Gym（Real）</td></tr>
+        <tr><td>人類 + LM 評審</td><td>GDPval</td></tr>
+      </tbody>
+    </table></div>
+    <div class="terms"><span><em>spot-check</em>抽查</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（組合評分器的實務建議）</a></div>
+    </div>
+  </article>
+  <article class="slide" id="practice">
+    <span class="pg"><b>補充</b><i>p.13–23</i></span>
+    <div class="body">
+    <h3>實務上怎麼分工：由誰判、怎麼判 <span class="en">導讀補充，非投影片內容</span> <span class="key">重點</span></h3>
+    <p>p.23 的原則是「能用程式就用程式，必要時才用 LM，人類審慎地用」。實際套用時，<b>別問「這個任務用哪種評分器」，要問「這個任務裡的每一條條件各由誰判」</b>。同一個任務常常三種評分器都用到。</p>
+
+    <p><b>第一步：把任務拆成條件。</b>通常拆成三類：</p>
+    <ul>
+      <li><b>結果</b>：最終狀態對不對（bug 修好了沒、訂單有沒有建立）。</li>
+      <li><b>過程</b>：做法合不合規（有沒有先確認身分、有沒有偷改測試檔）。</li>
+      <li><b>品質</b>：做得好不好（可讀性、解釋是否清楚、整體有沒有用）。</li>
+    </ul>
+
+    <p><b>第二步：每一條條件依序問三個問題，決定由誰判。</b></p>
+    <div class="flow"><span>能寫成「對就是對、錯就是錯」的程式判斷嗎？<br><small>是 → 程式</small></span><i>→ 否</i><span>能寫出清楚的評分準則，讓兩個認真的人照著判會得到相同結論嗎？<br><small>是 → LM 評審（要先經人類校準）</small></span><i>→ 否</i><span>準則寫不出來，或專家之間也常意見不一<br><small>→ 人類判，通常用成對比較</small></span></div>
+    <div class="tbl"><table>
+      <thead><tr><th>判斷結果</th><th>典型條件</th><th>例子</th></tr></thead>
+      <tbody>
+        <tr><td><b>程式</b></td><td>檢查最終狀態或輸出，有唯一答案</td><td>答案等於標準答案、測試全過、資料庫有這筆訂單、檔案存在、有沒有呼叫某個工具、diff 有沒有動到測試檔</td></tr>
+        <tr><td><b>LM 評審</b></td><td>需要讀懂內容才能判，但標準說得清楚</td><td>兩種寫法的答案是否等價、有沒有違反退款政策、解釋是否適合 10 歲小孩、論點是否有引用來源支持</td></tr>
+        <tr><td><b>人類</b></td><td>品味、實際效用，或還沒人能把標準寫清楚</td><td>整份報告有沒有用、兩個設計哪個好</td></tr>
+      </tbody>
+    </table></div>
+    <p>兩個實用判準：</p>
+    <ul>
+      <li><b>能推給程式的就推給程式。</b>「有沒有呼叫某個工具」「有沒有改到測試檔」看起來像要判斷，其實查紀錄就知道，不需要交給 LM。</li>
+      <li><b>人類彼此都判得不一致的條件，LM 評審也無從驗證。</b>這時該回頭把準則寫清楚，或把條件拆細，而不是換一個更強的模型。</li>
+    </ul>
+
+    <p><b>第三步：每種評分器怎麼判才可靠。</b></p>
+    <div class="tbl"><table>
+      <thead><tr><th>評分器</th><th>怎麼判</th><th>要防的盲點與對策</th></tr></thead>
+      <tbody>
+        <tr><td><b>程式</b></td><td>F2P + P2P 測試、比對環境狀態、檢查工具呼叫紀錄</td><td>測試沒寫到的地方會被當成通過（p.8 偽陽性、p.16「化約」）。對策：補 P2P 和隱藏測試；除了結果也檢查過程</td></tr>
+        <tr><td><b>LM 評審</b></td><td>給評分準則；盡量拆成是非題式的斷言，少用 1–10 分；先寫判斷依據再下結論（p.73 MEC）</td><td>位置偏差：成對比較兩種順序都跑（p.73 BPC）。長度偏差：長度控制（p.75–78）。自我偏好：評審和被評的 agent 用不同模型（p.29、p.47）。判 agent 時讓它看軌跡或工作區，看越多過程越準（p.59、p.64–66）</td></tr>
+        <tr><td><b>人類</b></td><td>先標一小批（AutoMetrics 用不到 100 筆），之後定期抽查</td><td>貴、慢、無法重現（p.19）。所以人類主要負責<b>定標準、校準 LM 評審、裁決 LM 沒把握的案例</b>，不是每次都判</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>第四步：校準 LM 評審，確認它可以用。</b></p>
+    <div class="flow"><span>人類標一小批<br><small>約 50–100 筆</small></span><i>→</i><span>LM 評審判同一批<br><small>算一致率或 κ</small></span><i>→</i><span>達標才上線<br><small>標準：接近人類彼此的一致率</small></span><i>→</i><span>持續抽查<br><small>沒把握的案例交給人</small></span></div>
+    <ul>
+      <li><b>達標的標準</b>：接近<b>人類彼此之間</b>的一致率。MT-Bench 裡 GPT-4 和人類約 80% 一致，人類彼此也約 80%，所以算可用（p.47）。</li>
+      <li><b>沒把握的案例</b>：例如兩種順序判得不一樣的題目。Wang et al. 把最不確定的 20% 交給人裁決，準確率從 62.5% 升到 73.8%，超過三位人類的平均 71.7%（p.74）。</li>
+      <li>不達標時：修改評分準則、把條件拆細，或改用成對比較，再重測一次。</li>
+    </ul>
+
+    <p><b>第五步：把多個評分結果組合成最終分數</b>（p.23）。</p>
+    <ul>
+      <li><b>全部要過</b>：程式那關當硬門檻，LM 評審判品質。最常見。</li>
+      <li><b>加權</b>：各項分數加總，超過門檻才算過。適合需要部分分數的任務。</li>
+      <li><b>校準</b>：人類定期抽查，維持 LM 和人類一致。</li>
+    </ul>
+
+    <p><b>三個例子</b></p>
+    <div class="tbl"><table>
+      <thead><tr><th>任務</th><th>程式判</th><th>LM 評審判</th><th>人類</th><th>報法</th></tr></thead>
+      <tbody>
+        <tr><td><b>修 bug 的 coding agent</b>（SWE-bench 類）</td><td>F2P、P2P 全過；diff 沒動到測試檔</td><td>是否修到根本原因，而不是特殊處理讓測試通過；可讀性</td><td>抽查約 5%，校準 LM 評審</td><td>全部要過；可重試時看 pass@k</td></tr>
+        <tr><td><b>客服 agent</b>（τ-bench 類）</td><td>最終資料庫狀態（退款、改訂單）</td><td>讀完整對話：有沒有違反政策、有沒有先確認身分、語氣</td><td>審 LM 判「違規」的案例；抓 p.8 那種「解法更好卻被判失敗」的偽陰性</td><td>pass^k，每位顧客只有一次機會</td></tr>
+        <tr><td><b>研究報告 agent</b></td><td>引用網址打得開、格式符合要求</td><td>每個論點是否有來源支持，拆成一條條斷言逐一檢查</td><td>整體有沒有用，用兩份報告成對比較</td><td>加權，品質由人類校準</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><b>一句話記住</b>：條件先拆細，能查的交給程式，要讀懂的交給經過校準的 LM，人類負責定標準、校準和裁決。</p>
+    <div class="terms"><span><em>assertion</em>斷言（可判真假的單一敘述）</span><span><em>hard gate</em>硬門檻</span><span><em>adjudication</em>裁決</span><span><em>human-human agreement</em>人類彼此的一致率</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（評分器選型與組合，必讀）</a><a class="rd" data-slug="Shankar2024_Who_Validates_the_Validators_UIST2024" href="https://cs.xuyili.com/reading/Shankar2024_Who_Validates_the_Validators_UIST2024.html" target="_blank" rel="noopener">Who Validates the Validators?（用人類標註校準 LM 評審）</a><a class="rd" data-slug="Ryan2026_AutoMetrics_ICLR2026" href="https://cs.xuyili.com/reading/Ryan2026_AutoMetrics_ICLR2026.html" target="_blank" rel="noopener">AutoMetrics（少量標註做出評審）</a></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section class="part" id="part3">
+  <div class="part-head">
+    <span class="no">PART 3 · p.24–68 · 35 分</span>
+    <h2>LM 評審的三個階段</h2>
+    <p>依時間順序走過十篇論文：先取代 NLP 指標，再模仿人類偏好，最後評判 agent 的行動。每篇都是「動機 → 方法 → 發現」三頁。</p>
+  </div>
+
+  <article class="slide" id="p25">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=25" target="_blank" rel="noopener"><b>25</b></a>
+    <div class="body">
+    <h3>LM 評審的演進 <span class="en">The emergence and development of LM-as-a-judge grading</span> <span class="key">重點</span></h3>
+    <div class="flow"><span>階段 1<br><small>NLP 指標</small></span><i>→</i><span>階段 2<br><small>人類偏好</small></span><i>→</i><span>階段 3<br><small>人類行動</small></span></div>
+    <ul>
+      <li><b>階段 1　NLP 指標</b>：在傳統 NLP 任務（對話生成、文字摘要）上，LM 能取代既有的自動指標嗎？</li>
+      <li><b>階段 2　人類偏好</b>：LM 能不能以忠於人類傾向的方式，判斷哪個生成結果比較好？</li>
+      <li><b>階段 3　人類行動</b>：LM 能不能像人一樣和數位或真實世界互動，並根據這些互動做出有意義的判斷？</li>
+    </ul>
+    <div class="reads"><span class="none">大綱頁，無對應文章</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p27">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=27" target="_blank" rel="noopener"><b>27–29</b></a>
+    <div class="body">
+    <h3>階段 1｜G-Eval <span class="en">G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment</span></h3>
+    <ul>
+      <li><b>動機</b>：在文字摘要、對話生成這類開放式文字上，LLM 能不能比 n-gram 重疊（ROUGE、BLEU）評得更好？</li>
+      <li><b>方法</b>：給 GPT-4 評估標準（例如「連貫性」），先讓它自己寫出評估步驟（自動 CoT），再要它打 1–5 分。最終分數不是直接取輸出的數字，而是把 1、2、3、4、5 各分數依模型給的機率加權平均。圖中例子：給新聞文章 + AI 摘要，GPT-4 為「事實一致性」打 1–5 分。</li>
+      <li><b>發現</b>：在 SummEval 摘要任務上和人類評分的 Spearman 相關達 0.514（p.29 表格 AVG 欄，G-Eval-4），大幅超過 ROUGE（約 0.19）、BERTScore（0.225）等舊指標。</li>
+      <li><b>早期警訊</b>：右側長條圖顯示 G-Eval 可能偏好 LLM 寫的文字，給 GPT-3.5 摘要的平均分高於人類摘要。這是 PART 4「自我偏好」偏差的前身。</li>
+    </ul>
+    <div class="terms"><span><em>n-gram overlap</em>n-gram 重疊（ROUGE、BLEU 這類算字詞重複的指標）</span><span><em>Spearman / Kendall correlation</em>Spearman／Kendall 等級相關</span><span><em>coherence / consistency</em>連貫性／一致性</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Liu et al., EMNLP 2023</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p30">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=30" target="_blank" rel="noopener"><b>30–32</b></a>
+    <div class="body">
+    <h3>階段 1｜GPTScore <span class="en">GPTScore: Evaluate as You Desire</span> <span class="img-only">圖片頁</span></h3>
+    <ul>
+      <li><b>動機</b>：只用自然語言描述某個面向，生成式 LM 能不能幫任何面向的文字打分？</li>
+      <li><b>方法</b>：在提示中用指令描述要評的面向（例如「為以下文章寫一段摘要…」），然後看 LM 認為候選文字作為接續的<b>機率</b>有多高，機率越高分數越高。和 G-Eval 不同，這裡不要求模型輸出分數，而是直接用生成機率當分數。</li>
+      <li><b>發現</b>：測了 19 個 LM（80M 到 175B 參數）、4 種任務、22 個面向、37 個資料集。在指令裡寫清楚任務和面向，分數會更可靠。</li>
+    </ul>
+    <p>三頁的圖是論文的方法示意與結果表，請看原頁。</p>
+    <div class="terms"><span><em>aspect</em>評估面向（如流暢度、相關性）</span><span><em>likelihood</em>似然／生成機率</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Fu et al., NAACL 2024（arXiv 2023 年 2 月）</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p33">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=33" target="_blank" rel="noopener"><b>33–35</b></a>
+    <div class="body">
+    <h3>階段 1｜LLM 能取代人類評估嗎？ <span class="en">Can Large Language Models Be an Alternative to Human Evaluations?</span> <span class="img-only">圖片頁</span></h3>
+    <ul>
+      <li><b>動機</b>：人類評估難以重現又不穩定。LLM 能不能填寫和人類評分者一模一樣的問卷？</li>
+      <li><b>方法</b>：把當初給專家評分者（英文老師）的同一份說明、樣本和問題原封不動交給 LLM，任務是故事生成和對抗攻擊。</li>
+      <li><b>發現</b>：LLM 對文字的排序和專家一致，而且換說明措辭、換取樣方式都很穩定。但面對不自然的文字，LLM 比專家<b>寬鬆</b>。</li>
+    </ul>
+    <div class="terms"><span><em>adversarial attack</em>對抗攻擊</span><span><em>lenient</em>寬鬆</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Chiang &amp; Lee, ACL 2023</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p37">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=37" target="_blank" rel="noopener"><b>37</b></a>
+    <div class="body">
+    <h3>階段 2 導言：LM 能判斷人們會偏好哪個輸出嗎？ <span class="en">[Phase 2] Human Preferences</span></h3>
+    <p>階段 1 問的是 LM 能否取代文字指標；階段 2 問的是 LM 能否判斷人會比較喜歡哪個輸出。三個子問題：</p>
+    <ol>
+      <li>能不能從人類偏好<b>學出</b>一個評審？</li>
+      <li>提示一個現成 LM，能不能<b>代替</b>人類評分者？</li>
+      <li>怎麼讓這些評審<b>更好、更可信</b>？</li>
+    </ol>
+    <p>重點：同一個偏好評審既可以<b>給模型打分</b>（評測），也可以<b>給模型獎勵</b>（訓練）。接下來的論文兩種用法都有。</p>
+    <div class="terms"><span><em>human preference</em>人類偏好</span><span><em>reward</em>獎勵</span></div>
+    <div class="reads"><span class="none">導言頁，無對應文章</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p38">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=38" target="_blank" rel="noopener"><b>38</b></a>
+    <div class="body">
+    <h3>背景：從人類偏好學習 <span class="en">A Brief Primer</span> <span class="img-only">圖片頁</span></h3>
+    <p>用神經網路模仿人類判斷的研究由來已久。這頁引用 Christiano et al. 的「Deep RL from human preferences」（NeurIPS 2017），也就是 RLHF 的源頭：讓人比較兩段行為哪個好，用這些比較訓練獎勵模型，再用獎勵模型做強化學習。圖請看原頁。</p>
+    <div class="terms"><span><em>RLHF</em>基於人類回饋的強化學習</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Christiano et al., NeurIPS 2017</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p39">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=39" target="_blank" rel="noopener"><b>39–41</b></a>
+    <div class="body">
+    <h3>階段 2｜從人類回饋學摘要 <span class="en">Learning to summarize from human feedback</span> <span class="img-only">圖片頁</span></h3>
+    <ul>
+      <li><b>動機</b>：ROUGE 和參考摘要只是品質的粗略代理。能不能訓練一個模型預測人類偏好，然後改成最佳化這個？</li>
+      <li><b>方法</b>：三步。(1) 收集人類對兩份摘要的比較；(2) 訓練<b>獎勵模型</b>預測哪份會被偏好；(3) 用獎勵模型當獎勵，以強化學習微調摘要模型。</li>
+      <li><b>發現</b>：產出的摘要勝過人類寫的參考摘要，也勝過更大的監督式模型；獎勵模型預測人類偏好比 ROUGE 準，而且能遷移到新聞領域。</li>
+    </ul>
+    <p>這裡的獎勵模型就是一個「學出來的評審」，回答了 p.37 的第 1 個子問題。</p>
+    <div class="terms"><span><em>reward model</em>獎勵模型</span><span><em>supervised fine-tuning</em>監督式微調</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Stiennon et al., NeurIPS 2020</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p42">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=42" target="_blank" rel="noopener"><b>42–44</b></a>
+    <div class="body">
+    <h3>階段 2｜InstructGPT <span class="en">Training language models to follow instructions with human feedback</span> <span class="img-only">圖片頁</span></h3>
+    <ul>
+      <li><b>動機</b>：把「Learning to Summarize」的做法推廣到摘要以外的所有任務。</li>
+      <li><b>方法</b>：同樣的三步（示範資料做監督微調 → 訓練獎勵模型 → 用 PPO 強化學習）在一般任務上也行得通。</li>
+      <li><b>發現</b>：標註者偏好 1.3B 參數的 InstructGPT 勝過 175B 的 GPT-3，後者大了約 100 倍（精確是 135 倍）。InstructGPT 也更真實、更少有害內容，而且其他能力的退步很小。</li>
+    </ul>
+    <div class="terms"><span><em>instruction following</em>遵循指令</span><span><em>PPO</em>近端策略最佳化（一種強化學習演算法）</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Ouyang et al., NeurIPS 2022</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p45">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=45" target="_blank" rel="noopener"><b>45–48</b></a>
+    <div class="body">
+    <h3>階段 2｜MT-Bench 與 Chatbot Arena <span class="en">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</span> <span class="key">重點</span></h3>
+    <ul>
+      <li><b>動機</b>：評聊天機器人時，LM 能代替人類偏好嗎？</li>
+      <li><b>方法</b>：先收集人類偏好（80 題多輪的 MT-Bench 問題 + Chatbot Arena 投票），再測三種評審格式：<b>成對比較</b>（給問題和兩個答案，選較好的或平手）、<b>單一答案打分</b>（直接給一個答案打分）、<b>參考答案引導評分</b>（數學等題目附上參考解）。p.46 的例子是聯準會在次級市場買債券的兩輪問答，GPT-4 評審指出 A 的第二輪回答重複、沒舉出具體例子，判 B 勝。</li>
+      <li><b>發現</b>：GPT-4 和人類的一致率超過 80%，和人類彼此之間的一致率相同。但它有<b>位置偏差、冗長偏差、自我偏好</b>。</li>
+    </ul>
+    <p>p.47 的表格（交換兩個答案的順序後，判斷還一致的比例）：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>評審（預設提示）</th><th>一致性</th><th>偏向第一個</th><th>偏向第二個</th></tr></thead>
+      <tbody>
+        <tr><td>Claude-v1</td><td>23.8%</td><td>75.0%</td><td>0.0%</td></tr>
+        <tr><td>GPT-3.5</td><td>46.2%</td><td>50.0%</td><td>1.2%</td></tr>
+        <tr><td>GPT-4</td><td>65.0%</td><td>30.0%</td><td>5.0%</td></tr>
+      </tbody>
+    </table></div>
+    <p>就算最強的 GPT-4，三成的情況只要把答案換個位置，結論就跟著換。p.48 是各模型在八個類別的勝率表：GPT-4 在每一類都最高，LLaMA-13B 在推理、數學、程式類幾乎全敗（7.8%、7.5%、2.1%）。</p>
+    <div class="terms"><span><em>position bias</em>位置偏差</span><span><em>verbosity bias</em>冗長偏差（偏好較長的回答）</span><span><em>self-enhancement bias</em>自我偏好偏差</span><span><em>single answer grading</em>單一答案打分</span><span><em>reference-guided grading</em>參考答案引導評分</span></div>
+    <div class="reads"><a class="rd" data-slug="Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023" href="https://cs.xuyili.com/reading/Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023.html" target="_blank" rel="noopener">MT-Bench &amp; Chatbot Arena（本頁直接引用，必讀）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p49">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=49" target="_blank" rel="noopener"><b>49–51</b></a>
+    <div class="body">
+    <h3>階段 2｜Prometheus：訓練開源評審 <span class="en">Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</span></h3>
+    <ul>
+      <li><b>動機</b>：能不能訓練一個<b>開源</b>模型依評分準則評分，而不必用 GPT-4？</li>
+      <li><b>方法</b>：用 Feedback Collection 資料集（1K 份評分準則、20K 條指令、100K 筆 GPT-4 寫的回饋）微調 Llama-2-Chat-13B。輸入除了待評回答，還包含評分準則和一份參考答案。</li>
+      <li><b>發現</b>：在 45 份自訂評分準則上，和人類的 Pearson 相關達 0.897，與 GPT-4（0.882）相當，遠高於 GPT-3.5（0.392）。p.51 熱圖也列出在 MT-Bench、Vicuna Bench 等其他資料集上的相關。</li>
+    </ul>
+    <p>p.51 右側堆疊長條圖比較 GPT-4 和 Prometheus 寫出的回饋各有哪些毛病（太籠統、和分數不一致、過度樂觀或過度嚴苛等）的比例，細節請看原頁。</p>
+    <div class="terms"><span><em>open-source (OSS) model</em>開源模型</span><span><em>Pearson correlation</em>Pearson 相關係數</span><span><em>fine-grained evaluation</em>細粒度評估</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Kim et al., ICLR 2024</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p52">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=52" target="_blank" rel="noopener"><b>52</b></a>
+    <div class="body">
+    <h3>評分準則長什麼樣：逐一打分 vs. 成對比較 <span class="en">Pointwise vs. Pairwise</span> <span class="key">重點</span></h3>
+    <p>問評審有兩種方式：「這個多好？」或「哪個比較好？」</p>
+    <div class="example">
+      <div><b>題目</b>：向 10 歲小孩解釋天空為什麼是藍的。</div>
+      <div><b>回答 A</b>：陽光打到空氣分子，波長較短的光發生較強的瑞利散射，大約和 1/λ⁴ 成正比。</div>
+      <div><b>回答 B</b>：陽光裡混著所有顏色。空氣最會把藍光彈來彈去，所以藍光從天空的每個方向進到你眼睛。</div>
+      <div><b>逐一打分</b>：A → 評審 → 4/5；B → 評審 → 4/5　<span class="bad">分不出高下</span></div>
+      <div><b>成對比較</b>：A vs. B → 評審 → <span class="ok">B ✓</span></div>
+    </div>
+    <p>A 在科學上更精確，B 更適合 10 歲小孩。逐一打分時兩者都得 4 分，看不出差異；成對比較時評審能直接權衡「對象是小孩」這個要求。代價是成對比較會引入位置偏差（p.47、p.71–74）。</p>
+    <div class="terms"><span><em>pointwise</em>逐一打分</span><span><em>pairwise</em>成對比較</span></div>
+    <div class="reads"><a class="rd" data-slug="Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023" href="https://cs.xuyili.com/reading/Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023.html" target="_blank" rel="noopener">MT-Bench（成對 vs. 單一答案打分的比較）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p53">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=53" target="_blank" rel="noopener"><b>53</b></a>
+    <div class="body">
+    <h3>階段 2 小結 <span class="en">[Phase 2] Human Preferences: Summary</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th>子問題</th><th>代表論文</th></tr></thead>
+      <tbody>
+        <tr><td>能不能從人類偏好學出評審？</td><td>Learning to Summarize、InstructGPT</td></tr>
+        <tr><td>提示一個 LM 能代替人類評分者嗎？</td><td>MT-Bench &amp; Chatbot Arena</td></tr>
+        <tr><td>怎麼讓評審更好、更可信？</td><td>Prometheus</td></tr>
+      </tbody>
+    </table></div>
+    <div class="reads"><span class="none">小結頁，見上方各卡</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p55">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=55" target="_blank" rel="noopener"><b>55</b></a>
+    <div class="body">
+    <h3>階段 3 導言：評判行動，不只是文字 <span class="en">[Phase 3] Human Actions</span></h3>
+    <p>階段 2 都是單輪或對話為主。階段 3 問：LM 能不能評判 agent 的<b>行動和行動造成的影響</b>，而不只是它說的話？</p>
+    <ul>
+      <li>LM 能看出 agent 的軌跡有沒有成功嗎？</li>
+      <li>評審本身能不能像 agent 一樣，自己去檢查環境？</li>
+      <li>和人類專家相比，這些評審有多可靠？</li>
+    </ul>
+    <p>和階段 2 一樣，同一個評審既可以給 agent 打分（評測），也可以當獎勵（訓練）。</p>
+    <div class="reads"><span class="none">導言頁，無對應文章</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p56">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=56" target="_blank" rel="noopener"><b>56–59</b></a>
+    <div class="body">
+    <h3>階段 3｜WebVoyager <span class="en">WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models</span></h3>
+    <ul>
+      <li><b>動機</b>：真實的線上網站沒有答案卷或資料庫可以查。VLM 能不能看 agent 做了什麼，判斷它有沒有成功？</li>
+      <li><b>方法</b>：保存 agent 瀏覽過程的截圖，交給 GPT-4V 評判軌跡和最終答案；人類也評同一批任務，用來檢驗評審。</li>
+      <li><b>發現（p.58）</b>：WebVoyager 在真實網站上成功率 59.1%（純文字版 40.1%）；GPT-4V 評審給的整體分數（57.1%）和人類標註很接近，但個別網站可能差 10 個百分點以上。</li>
+      <li><b>發現（p.59）</b>：給評審完整軌跡時，和人類一致率 85.3%（κ = 0.70），讓線上網站評測可以規模化。</li>
+    </ul>
+    <p>p.59 左表：k 是給評審看的截圖張數（最後 k 張），從 k=1 到完整軌跡，一致率由 75.3% 升到 85.3%，κ 由 0.51 升到 0.70。<b>看越多過程，判得越準</b>。右表是用 GPT-4V、Claude-3-Opus、GPT-4o 互相當 agent 骨幹與評審的成功率，可看出評審換人分數就會變。</p>
+    <div class="terms"><span><em>VLM / LMM</em>視覺語言模型／大型多模態模型</span><span><em>Cohen's kappa (κ)</em>Cohen κ 係數（扣除碰巧一致後的一致程度）</span><span><em>live website</em>真實線上網站</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：He et al., ACL 2024。同類網頁 agent 基準見 </span><a class="rd" data-slug="Yao2022_WebShop_NeurIPS2022" href="https://cs.xuyili.com/reading/Yao2022_WebShop_NeurIPS2022.html" target="_blank" rel="noopener">WebShop</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p60">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=60" target="_blank" rel="noopener"><b>60–63</b></a>
+    <div class="body">
+    <h3>階段 3｜數位 agent 的自動評估與改進 <span class="en">Autonomous Evaluation and Refinement of Digital Agents</span></h3>
+    <ul>
+      <li><b>動機</b>：網頁和裝置 agent 只能靠人工撰寫的基準檢查來評分。能不能讓模型評判一條軌跡，並用結果改進 agent？</li>
+      <li><b>方法</b>：視覺語言評估器讀任務指令和 agent 軌跡的截圖，輸出成功或失敗（p.61、62 兩頁同一內容）。</li>
+      <li><b>發現</b>：和 oracle 評估（基準內建檢查或人類判斷）的一致率 74.4%–92.9%。當作獎勵使用時，WebArena agent 相對提升 29%，iOS agent 提升約 75%。</li>
+    </ul>
+    <p>核對 p.63 的圖：Reflexion 搭配 GPT-4V 評估器，WebArena 成功率從基準 15.6% 升到 20.2%，20.2 / 15.6 ≈ 1.29，就是「相對提升 29%」（絕對值只多 4.6 個百分點）。用 oracle 當獎勵可達 25.9%，是上限。另外表 1 的 74.4%–92.9% 範圍來自 Captioner + Mixtral 評估器；QWen-VL-chat 只有 68.0% / 70.2%，投影片的範圍沒有把它算進去。</p>
+    <div class="terms"><span><em>oracle evaluator</em>oracle 評估器（視為正確答案的評估）</span><span><em>Reflexion</em>讓 agent 根據失敗回饋自我反思再試的方法</span><span><em>relative improvement</em>相對提升</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Pan et al., COLM 2024</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p64">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=64" target="_blank" rel="noopener"><b>64–66</b></a>
+    <div class="body">
+    <h3>階段 3｜Agent-as-a-Judge：讓評審自己當 agent <span class="en">Agent-as-a-Judge: Evaluate Agents with Agents</span> <span class="key">重點</span></h3>
+    <ul>
+      <li><b>動機</b>：agent 產出的是整個<b>工作區</b>（一堆檔案、程式、執行結果），不只是一個答案。評審能不能也是一個 agent？</li>
+      <li><b>方法</b>：建立 DevAI 基準，55 個 AI 開發任務、365 條階層式需求。評審 agent 會在工作區裡定位、讀檔、搜尋、檢查軌跡，逐條驗證需求有沒有達成。</li>
+      <li><b>發現</b>：和人類專家的一致率約 90%，LLM-as-a-Judge 只有約 70%；時間和成本比三位專家組成的評審團少約 97%。</li>
+    </ul>
+    <p>p.66 表格的對齊率（評三個開發 agent 的結果）：LLM-as-a-Judge 為 84.15%、65.30%、60.38%，Agent-as-a-Judge 為 88.52%、83.88%、90.44%。投影片的「約 70%」「約 90%」大致是這三個數的平均（69.9%、87.6%）。</p>
+    <div class="terms"><span><em>Agent-as-a-Judge</em>agent 評審</span><span><em>workspace</em>工作區</span><span><em>hierarchical requirements</em>階層式需求</span><span><em>alignment rate</em>對齊率（和人類判斷一致的比例）</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Zhuge et al., ICML 2025</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p67">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=67" target="_blank" rel="noopener"><b>67–68</b></a>
+    <div class="body">
+    <h3>階段 3 小結 <span class="en">[Phase 3] Human Actions: Summary</span> <span class="key">重點</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th>問題</th><th>答案</th></tr></thead>
+      <tbody>
+        <tr><td>LM 能看出軌跡有沒有成功嗎？</td><td>WebVoyager：讀截圖的 VLM 和人類一致 85%；和 oracle 檢查一致 74–93%（Pan et al.）</td></tr>
+        <tr><td>評審能像 agent 一樣自己檢查環境嗎？</td><td>Agent-as-a-Judge：讓評審探索工作區，和專家的一致率從約 70% 升到約 90%</td></tr>
+        <tr><td>和人類專家比有多可靠？</td><td>好到可以拿來訓練（Pan：WebArena +29%），但在某些子集上會差 10 個百分點以上（WebVoyager 各網站的差距）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（讀軌跡、驗證評審的實務做法）</a></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section class="part" id="part4">
+  <div class="part-head">
+    <span class="no">PART 4 · p.69–82 · 20 分</span>
+    <h2>偏差與驗證判斷</h2>
+    <p>LM 評審有固定方向的偏差：位置、長度。看兩篇修正偏差的論文，再看怎麼用少量人類標註做出可信的評審。</p>
+  </div>
+
+  <article class="slide" id="p70">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=70" target="_blank" rel="noopener"><b>70</b></a>
+    <div class="body">
+    <h3>本段要回答的三個問題 <span class="en">Biases + Validating Judgment</span></h3>
+    <p>LM 評審可能有任意的偏差。看看有哪些，以及大家怎麼處理：</p>
+    <ul>
+      <li>LM 評審可能被答案的<b>順序</b>影響。（p.71–74）</li>
+      <li>LM 評審可能被答案的<b>長度</b>影響。（p.75–78）</li>
+      <li>怎麼做出一個在<b>我的任務</b>上和人類判斷一致的評審？（p.79–81）</li>
+    </ul>
+    <div class="reads"><span class="none">大綱頁，無對應文章</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p71">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=71" target="_blank" rel="noopener"><b>71–74</b></a>
+    <div class="body">
+    <h3>LLM 不是公平的評審：位置偏差 <span class="en">Large Language Models are not Fair Evaluators</span> <span class="key">重點</span></h3>
+    <p><b>動機</b>：評審比較兩個答案時，誰放在前面有影響嗎？（p.72–74 標題下的文字是誤植，以下依圖表整理。）</p>
+    <p><b>p.72 問題有多嚴重</b>：同一組比較，只把兩個答案的位置對調，結論就變了。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>評審</th><th>比較</th><th>Vicuna 放第一個時勝率</th><th>放第二個時勝率</th><th>衝突率</th></tr></thead>
+      <tbody>
+        <tr><td>GPT-4</td><td>Vicuna-13B vs. ChatGPT</td><td>51.3%</td><td>23.8%</td><td>37/80（46.3%）</td></tr>
+        <tr><td>GPT-4</td><td>Vicuna-13B vs. Alpaca-13B</td><td>92.5%</td><td>92.5%</td><td>4/80（5.0%）</td></tr>
+        <tr><td>ChatGPT</td><td>Vicuna-13B vs. ChatGPT</td><td>2.5%</td><td>82.5%</td><td>66/80（82.5%）</td></tr>
+        <tr><td>ChatGPT</td><td>Vicuna-13B vs. Alpaca-13B</td><td>37.5%</td><td>90%</td><td>42/80（52.5%）</td></tr>
+      </tbody>
+    </table></div>
+    <p>衝突率 = 對調前後結論不同的題數 ÷ 總題數。兩個答案品質差距大（vs. Alpaca）時 GPT-4 很穩；差距小時，位置就主導結論。</p>
+    <p><b>p.73 校準框架</b>，三個策略：</p>
+    <div class="flow"><span>多重證據校準 MEC<br><small>先寫評估證據再打分，取樣 k 次</small></span><i>+</i><span>平衡位置校準 BPC<br><small>兩種順序都評，取平均</small></span><i>+</i><span>人在迴路校準 HITLC<br><small>用 BPDE 找出最難的題交給人</small></span></div>
+    <p><b>p.74 結果</b>（和人類判斷的準確率）：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>做法</th><th>GPT-4</th><th>ChatGPT</th><th>成本（GPT-4）</th></tr></thead>
+      <tbody>
+        <tr><td>直接比較（vanilla）</td><td>52.7%</td><td>44.4%</td><td>$2.00</td></tr>
+        <tr><td>MEC (k=3) + BPC (k=3)</td><td>62.5%</td><td>58.7%</td><td>$6.38</td></tr>
+        <tr><td>+ HITLC（β = 20% 交給人）</td><td>73.8%</td><td>71.3%</td><td>$23.1</td></tr>
+        <tr><td>三位人類的平均</td><td colspan="2">71.7%</td><td>$30.0</td></tr>
+      </tbody>
+    </table></div>
+    <p>只用 MEC + BPC 就能把 GPT-4 從 52.7% 拉到 62.5%；再把 20% 最不確定的題交給人，就超過人類平均。右圖顯示用 BPDE 挑題交給人，效果優於隨機挑題。</p>
+    <div class="terms"><span><em>conflict rate</em>衝突率</span><span><em>Multiple Evidence Calibration (MEC)</em>多重證據校準</span><span><em>Balanced Position Calibration (BPC)</em>平衡位置校準</span><span><em>Human-in-the-Loop Calibration (HITLC)</em>人在迴路校準</span><span><em>BPDE</em>平衡位置多樣性熵（衡量評審在不同順序下有多不確定）</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Wang et al., ACL 2024（arXiv 2023 年 5 月）。相關：</span><a class="rd" data-slug="Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023" href="https://cs.xuyili.com/reading/Zheng2023_LLM_as_a_Judge_MT-Bench_NeurIPS2023.html" target="_blank" rel="noopener">MT-Bench（也分析了位置偏差）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p75">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=75" target="_blank" rel="noopener"><b>75–78</b></a>
+    <div class="body">
+    <h3>長度控制的 AlpacaEval：長度偏差 <span class="en">Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators</span></h3>
+    <ul>
+      <li><b>動機</b>：LLM 評審偏好較長的答案，模型也學會利用這一點。能不能在事後把已知的偏差扣掉？</li>
+      <li><b>方法</b>：用邏輯斯迴歸預測評審的偏好，輸入三項：<b>模型</b>本身的強弱、兩個答案的<b>長度差</b>、<b>指令</b>的難度。擬合好之後，把長度項設為零，問「如果兩邊一樣長，評審會偏好誰？」</li>
+      <li><b>發現</b>：用冗長答案灌分變得難很多，和 Chatbot Arena 排名的 Spearman 相關從 0.94 升到 0.98。</li>
+    </ul>
+    <p>p.76 的公式：<code>logistic( (θ<sub>m</sub> − θ<sub>b</sub>) + φ<sub>m,b</sub> · tanh(長度差 / 長度差標準差) + (ψ<sub>m</sub> − ψ<sub>b</sub>)γ<sub>x</sub> )</code>，三項依序是模型、長度、指令；m 是被評模型，b 是基準模型。</p>
+    <p>p.77 的熱圖：要求模型寫得「精簡／標準／冗長」，看勝率怎麼變。以 gpt4_1106_preview 為例：</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>精簡</th><th>標準</th><th>冗長</th></tr></thead>
+      <tbody>
+        <tr><td>原始 AlpacaEval</td><td>22.9</td><td>50.0</td><td>64.3</td></tr>
+        <tr><td>長度控制 AlpacaEval</td><td>41.9</td><td>50.0</td><td>51.6</td></tr>
+      </tbody>
+    </table></div>
+    <p>原本光叫模型寫長一點，勝率就從 22.9 跳到 64.3；長度控制後只在 41.9–51.6 之間浮動。</p>
+    <div class="terms"><span><em>length bias</em>長度偏差</span><span><em>debias</em>去偏差</span><span><em>logistic regression</em>邏輯斯迴歸</span><span><em>gaming</em>鑽評分漏洞</span></div>
+    <div class="reads"><span class="none">本站未收錄。出處：Dubois et al., COLM 2024</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p79">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=79" target="_blank" rel="noopener"><b>79–81</b></a>
+    <div class="body">
+    <h3>AutoMetrics：用少量人類標註做出評審 <span class="en">AutoMetrics: Approximate Human Judgments with Automatically Generated Evaluators</span> <span class="key">重點</span></h3>
+    <ul>
+      <li><b>動機</b>：真實使用者回饋是黃金標準，但新任務很缺這種資料。能不能用少少幾筆人類標註，做出一個和他們判斷一致的評審？</li>
+      <li><b>方法</b>（p.80 四步）：(1) 根據人類資料自動產生 LLM 評審的評估標準；(2) 從 MetricBank（48 個現成指標）檢索最相關的前 K 個；(3) 用人類標註做 PLS 迴歸，挑出並加權前 N 個指標；(4) 輸出一份可解讀的組合指標。圖中例子是「旅遊規劃」，最後選出在地文化融入、在地體驗、住宿選項等幾項，各帶權重。</li>
+      <li><b>發現</b>：用不到 100 筆標註，和人類評分的 Kendall 相關比 LLM-as-a-Judge 高 33.4%；當代理獎勵也和可驗證獎勵一樣好用。</li>
+    </ul>
+    <p>p.81 表格分成分布內（SimpEval、HelpSteer2，MetricBank 原本就有對應指標）與分布外（EvalGen、RealHumanEval、CoGym）任務。AutoMetrics 多數欄位最好，但不是全面勝出：以 GPT-4o-mini 為骨幹時，CoGym 上 AutoMetrics 是 −0.034，反而低於 LLM-Judge 的 0.199；換 Qwen-3-32B 骨幹後則是 0.365 對 0.276。</p>
+    <div class="terms"><span><em>MetricBank</em>現成指標庫</span><span><em>PLS regression</em>偏最小平方迴歸</span><span><em>proxy reward</em>代理獎勵</span><span><em>verifiable reward</em>可驗證獎勵</span><span><em>in-distribution / out-of-distribution</em>分布內／分布外</span></div>
+    <div class="reads"><a class="rd" data-slug="Ryan2026_AutoMetrics_ICLR2026" href="https://cs.xuyili.com/reading/Ryan2026_AutoMetrics_ICLR2026.html" target="_blank" rel="noopener">AutoMetrics（本頁直接引用）</a><a class="rd" data-slug="Shankar2024_Who_Validates_the_Validators_UIST2024" href="https://cs.xuyili.com/reading/Shankar2024_Who_Validates_the_Validators_UIST2024.html" target="_blank" rel="noopener">Who Validates the Validators?（EvalGen，用人類標註校準評審）</a><a class="rd" data-slug="Zhu2026_AutoLibra_ICLR2026_arXiv2505.02820" href="https://cs.xuyili.com/reading/Zhu2026_AutoLibra_ICLR2026_arXiv2505.02820.html" target="_blank" rel="noopener">AutoLibra（從開放式回饋歸納 agent 指標）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p82">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=82" target="_blank" rel="noopener"><b>82</b></a>
+    <div class="body">
+    <h3>偏差與驗證小結 <span class="en">Biases + Validating Judgment: Summary</span></h3>
+    <ul>
+      <li><b>順序與長度偏差</b>：位置、長度、自我偏好都是<b>永遠往同一邊歪</b>的錯誤，所以多跑幾題、多取幾次樣也抵銷不掉。要用專門的方法修：Wang et al. 2023（位置）、長度控制 AlpacaEval（長度）。</li>
+      <li><b>怎麼做出符合我任務的評審</b>：AutoMetrics，用一小組人類標註來建立並檢查評審。</li>
+    </ul>
+    <p>這一點和 PART 5 的對比值得記住：隨機誤差靠多跑幾次平均掉，系統性偏差不行。</p>
+    <div class="terms"><span><em>systematic error</em>系統性誤差</span></div>
+    <div class="reads"><a class="rd" data-slug="Ryan2026_AutoMetrics_ICLR2026" href="https://cs.xuyili.com/reading/Ryan2026_AutoMetrics_ICLR2026.html" target="_blank" rel="noopener">AutoMetrics</a></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ PART 5 ============ -->
+<section class="part" id="part5">
+  <div class="part-head">
+    <span class="no">PART 5 · p.83–88 · 5 分</span>
+    <h2>處理非決定性：pass@k 與 pass^k</h2>
+    <p>回到 p.9–10 的問題：同一個任務跑很多次，結果有好有壞，要怎麼報？</p>
+  </div>
+
+  <article class="slide" id="p84">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=84" target="_blank" rel="noopener"><b>84</b></a>
+    <div class="body">
+    <h3>回顧：5 次跑 2 次過 <span class="en">Recall: How do you report this outcome?</span></h3>
+    <p>和 p.10 同一頁：平均（40%）、至少成功一次（是）、每次都成功（否），各說了什麼、藏了什麼，見 <a href="#p9">p.9–10 的卡片</a>。</p>
+    <div class="reads"><span class="none">回顧頁</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p85">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=85" target="_blank" rel="noopener"><b>85</b></a>
+    <div class="body">
+    <h3>pass@k：k 次裡至少一次成功 <span class="en">pass@k</span> <span class="key">重點</span></h3>
+    <p>由 HumanEval 提出：pass@k =「k 次獨立嘗試中<b>至少一次</b>成功的機率」。每題跑 n ≥ k 次，數出通過的次數 c，用無偏估計：</p>
+    <p><code>pass@k = E<sub>題目</sub>[ 1 − C(n−c, k) / C(n, k) ]</code></p>
+    <p>C(n−c, k) / C(n, k) 是「隨機挑 k 次全部都失敗」的比例，用 1 減掉就是至少一次成功。投影片的例子：</p>
+    <div class="example">
+      <div>5 次試驗：T1 ✗、T2 ✓、T3 ✗、T4 ✗、T5 ✓　（n = 5，c = 2，k = 3）</div>
+      <div>從 5 次裡挑 3 次，共 C(5,3) = 10 種組合</div>
+      <div>全部失敗的組合只有 T1-T3-T4 一種 = C(3,3) = 1</div>
+      <div>pass@3 = 1 − 1/10 = <span class="ok">90%</span>（10 種組合中 9 種有至少一次通過）</div>
+    </div>
+    <p>已驗算無誤。註：HumanEval 論文是 Chen et al. <b>2021</b>，投影片寫 2023。論文用 n = 200、k ≤ 100。</p>
+    <div class="terms"><span><em>pass@k</em>k 次中至少一次通過的機率</span><span><em>unbiased estimator</em>無偏估計量</span><span><em>HumanEval</em>程式生成基準</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（pass@k 一節）</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p86">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=86" target="_blank" rel="noopener"><b>86</b></a>
+    <div class="body">
+    <h3>pass^k：k 次全部成功 <span class="en">pass^k</span> <span class="key">重點</span></h3>
+    <p>由 τ-bench 提出：pass^k =「從 n 次試驗中挑 k 次，所有挑法裡<b>全部都通過</b>的比例」。（投影片定義句寫成 pass@k，是筆誤，應為 pass^k。）</p>
+    <p><code>pass^k = E<sub>任務</sub>[ C(c, k) / C(n, k) ]</code></p>
+    <p>τ-bench 提出它的理由：客服這類真實 agent 任務需要可靠、一致，每次都得做對。</p>
+    <div class="example">
+      <div>5 次試驗：T1 ✓、T2 ✓、T3 ✗、T4 ✓、T5 ✗　（n = 5，c = 3，k = 2）</div>
+      <div>從 5 次裡挑 2 次，共 C(5,2) = 10 種組合</div>
+      <div>全部通過的組合：T1-T2、T1-T4、T2-T4 = C(3,2) = 3</div>
+      <div>pass^2 = 3/10 = <span class="bad">30%</span></div>
+    </div>
+    <p>已驗算無誤。同一個 agent，60% 的單次成功率在要求「連兩次都過」時只剩 30%。k 越大 pass^k 越低，pass@k 越高。</p>
+    <div class="terms"><span><em>pass^k (pass hat k)</em>k 次全部通過的機率</span><span><em>τ-bench</em>客服情境的 agent 基準</span></div>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（pass^k 一節）</a><span class="none">τ-bench 本站未收錄。出處：Yao et al. 2024</span></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p87">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=87" target="_blank" rel="noopener"><b>87</b></a>
+    <div class="body">
+    <h3>為什麼不能只報平均？ <span class="en">Why not just report the average?</span> <span class="key">重點</span></h3>
+    <p>兩個 agent 平均一樣，行為卻完全不同。兩者都跑 4 個任務、每個任務 4 次：</p>
+    <ul>
+      <li><b>Agent A</b>：每個任務都像丟硬幣，4 次中過 2 次。</li>
+      <li><b>Agent B</b>：2 個任務永遠過，2 個任務永遠不過。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>平均</th><th>pass@2</th><th>pass^2</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>50%</td><td>83%</td><td>17%</td></tr>
+        <tr><td>B</td><td>50%</td><td>50%</td><td>50%</td></tr>
+      </tbody>
+    </table></div>
+    <p>驗算 A（n = 4，c = 2，k = 2）：C(4,2) = 6 種挑法，全失敗與全通過各 1 種，所以 pass@2 = 1 − 1/6 ≈ 83%，pass^2 = 1/6 ≈ 17%。B：一半任務 pass@2 = pass^2 = 100%，另一半都是 0%，平均 50%。數字正確。</p>
+    <ul>
+      <li><b>A</b>：重試很有幫助，但任何一次都靠不住。</li>
+      <li><b>B</b>：重試沒用，但它會做的題，每次都做得出來。</li>
+    </ul>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals</a></div>
+    </div>
+  </article>
+
+  <article class="slide" id="p88">
+    <a class="pg" href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=88" target="_blank" rel="noopener"><b>88</b></a>
+    <div class="body">
+    <h3>該用哪一個？ <span class="en">Which one should you use?</span> <span class="key">重點</span></h3>
+    <p>看 agent 的實際使用方式：</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>pass@k</th><th>pass^k</th></tr></thead>
+      <tbody>
+        <tr><td>情境</td><td>可以重試，而且有檢查機制挑出贏家</td><td>每一次嘗試都會直接面對使用者或改變世界</td></tr>
+        <tr><td>例子</td><td>有測試的寫程式：取樣 k 個修補，留下通過的那個；研究或搜尋：找到一次正確結果就夠</td><td>客服：每位顧客只有一次機會；一般來說，agent 會採取真實行動（購買、寄信）時</td></tr>
+      </tbody>
+    </table></div>
+    <p>不管用哪個：<b>都要報 k 和試驗次數 n</b>。沒有 k，這個數字沒有意義。</p>
+    <p>這也是 Lecture 13「可信分數要透明」的具體做法。</p>
+    <p><b>自我檢查</b>，不看資料能回答的話就算讀懂了本講：</p>
+    <ul>
+      <li>程式、人類、LM 評審各有什麼弱點？舉出評分器造成偽陽性與偽陰性的例子各一個。（p.8、p.13–22）</li>
+      <li>位置偏差和長度偏差各用什麼方法修正？為什麼多跑幾次取平均修不好它們？（p.71–82）</li>
+      <li>p.87 的 Agent A 和 B 平均都是 50%，分別適合 p.88 的哪種場景？算出 A 的 pass@2 與 pass^2。（p.85–88）</li>
+    </ul>
+    <div class="reads"><a class="rd" data-slug="Grace2026_Demystifying_Evals_Anthropic" href="https://cs.xuyili.com/reading/Grace2026_Demystifying_Evals_Anthropic.html" target="_blank" rel="noopener">Demystifying evals（必讀）</a></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section class="gloss" id="glossary">
+  <h2>術語表</h2>
+  <p style="color:var(--muted);margin:0 0 8px">本講出現的主要術語，依出現順序排列。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>英文</th><th>中文</th><th>一句話解釋</th></tr></thead>
+    <tbody>
+      <tr><td>LLM-as-a-Judge</td><td>LLM 評審</td><td>用語言模型依評分準則評判輸出</td></tr>
+      <tr><td>verification</td><td>驗證</td><td>判斷 agent 的提交是否完成任務</td></tr>
+      <tr><td>rubric</td><td>評分準則</td><td>列出評分標準與各分數意義的說明</td></tr>
+      <tr><td>deterministic check</td><td>決定性檢查</td><td>同樣輸入永遠得到同樣結果的程式檢查</td></tr>
+      <tr><td>false positive / false negative</td><td>偽陽性／偽陰性</td><td>錯的判成對／對的判成錯</td></tr>
+      <tr><td>F2P / P2P test</td><td>F2P／P2P 測試</td><td>修補後應由失敗轉通過的測試／修補前後都應通過的測試</td></tr>
+      <tr><td>rollout / trial</td><td>執行／試驗</td><td>agent 對同一任務的一次完整嘗試</td></tr>
+      <tr><td>grader</td><td>評分器</td><td>給 agent 產出打分的程式、人或模型</td></tr>
+      <tr><td>trajectory</td><td>軌跡</td><td>agent 完整的動作與觀察紀錄</td></tr>
+      <tr><td>inter-annotator agreement</td><td>標註者間一致性</td><td>不同評分者判斷一致的程度</td></tr>
+      <tr><td>Elo rating</td><td>Elo 評分</td><td>由兩兩對戰結果推算的強弱分數</td></tr>
+      <tr><td>calibration</td><td>校準</td><td>讓評審判斷和人類判斷對齊</td></tr>
+      <tr><td>n-gram overlap</td><td>n-gram 重疊</td><td>ROUGE、BLEU 等計算字詞重複的指標</td></tr>
+      <tr><td>reward model</td><td>獎勵模型</td><td>從人類比較資料學出、預測偏好的模型</td></tr>
+      <tr><td>RLHF</td><td>基於人類回饋的強化學習</td><td>用獎勵模型當獎勵做強化學習</td></tr>
+      <tr><td>position bias</td><td>位置偏差</td><td>評審偏好放在某個位置的答案</td></tr>
+      <tr><td>verbosity / length bias</td><td>冗長偏差／長度偏差</td><td>評審偏好較長的答案</td></tr>
+      <tr><td>self-enhancement bias</td><td>自我偏好偏差</td><td>評審偏好自己或同類模型寫的答案</td></tr>
+      <tr><td>pointwise / pairwise</td><td>逐一打分／成對比較</td><td>各自打分，或兩個放一起選較好的</td></tr>
+      <tr><td>Cohen's kappa (κ)</td><td>Cohen κ 係數</td><td>扣除碰巧一致後的一致程度</td></tr>
+      <tr><td>oracle evaluator</td><td>oracle 評估器</td><td>被當作正確答案的評估方式</td></tr>
+      <tr><td>Agent-as-a-Judge</td><td>agent 評審</td><td>能主動探索工作區來驗證的評審 agent</td></tr>
+      <tr><td>conflict rate</td><td>衝突率</td><td>對調答案順序後結論改變的比例</td></tr>
+      <tr><td>length-controlled win rate</td><td>長度控制勝率</td><td>用迴歸扣掉長度影響後的勝率</td></tr>
+      <tr><td>proxy reward</td><td>代理獎勵</td><td>代替真實目標、用來訓練的獎勵訊號</td></tr>
+      <tr><td>systematic error</td><td>系統性誤差</td><td>永遠往同一方向偏、平均不掉的誤差</td></tr>
+      <tr><td>pass@k</td><td>pass@k</td><td>k 次嘗試中至少一次成功的機率</td></tr>
+      <tr><td>pass^k</td><td>pass^k</td><td>k 次嘗試全部成功的機率</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>
+
+
+
+<script>
+(function(){
+  var BASES={online:"https://cs.xuyili.com/reading/",local:"http://127.0.0.1:8329/reading/"};
+  var btns=document.querySelectorAll(".seg button");
+  function apply(mode){
+    document.querySelectorAll("a.rd").forEach(function(a){
+      a.href=BASES[mode]+encodeURIComponent(a.dataset.slug).replace(/%26/g,"&")+".html";
+    });
+    btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.mode===mode));});
+  }
+  var saved="online";
+  try{saved=localStorage.getItem("l15-linkmode")||"online";}catch(e){}
+  if(!BASES[saved])saved="online";
+  apply(saved);
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    apply(b.dataset.mode);
+    try{localStorage.setItem("l15-linkmode",b.dataset.mode);}catch(e){}
+  });});
+})();
+</script>
+
+</body></html>
