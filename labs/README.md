@@ -15,6 +15,44 @@ uv run pytest                 # 跑全部不花錢的測試
 
 > **在公司網路出現 `invalid peer certificate: UnknownIssuer`？** 公司的 TLS 代理會擋下 uv 的連線。在指令加上 `--system-certs`（例如 `uv sync --system-certs`），或在 `~/.zshrc` 加一行 `export UV_SYSTEM_CERTS=1`，之後就不用每次都加。
 
+## 模型選擇與免費額度
+
+預設模型是 **`nvidia/nemotron-3-ultra-550b-a55b:free`**（OpenRouter 免費版，0 元）。要換模型時，在 `.env` 加一行 `LABS_MODEL=<模型名稱>`。
+
+| 模型 | 用途 |
+|---|---|
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | **預設**。免費模型裡規模最大（550B，每次啟用 55B），context 1M，支援工具呼叫 |
+| `google/gemma-4-31b-it:free` | 備選免費模型，但 Google 常過載（503／429） |
+| `openai/gpt-6-luna` | HW1 的評分模型，付費但很便宜。做作業前、或覺得免費模型常出錯時再切過去 |
+
+**預設模型的測試結果（2026-11-25）**：中文回答、遵守 system 指令、多輪對話記得前文、照 prompt 輸出可解析的 JSON 都正常；練習 0-2 的三題陷阱信（e05、e18、e25）全部分對；每次回應約 1–5 秒。
+
+**注意：它會先做隱藏推理**，連只回一個單字也要用掉約 100–160 個輸出 token。`max_tokens` 設太小（例如 20）就只會推理、來不及寫答案，`common/lm.py` 這時會直接報錯提醒你。建議 `max_tokens` ≥ 500。另外它不支援 `response_format` 參數（API 層級的強制 JSON），要 JSON 就在 prompt 裡要求、再自己解析。
+
+### 免費模型要注意的地方
+
+依據 [OpenRouter 官方說明](https://openrouter.ai/docs/api-reference/limits)（2026-11-25 查閱）：
+
+- **限流**：所有 `:free` 模型合計計算
+
+  | 帳戶累計儲值 | 每分鐘 | 每天（UTC 日） |
+  |---|---|---|
+  | 未滿 10 credits | 20 次 | **50 次** |
+  | 10 credits 以上 | 20 次 | 1000 次 |
+
+  - 超過上限會收到 HTTP 429。`common/lm.py` 會自動重試幾次，但每日上限用完之後重試也沒用，只能等隔天（UTC 時間）。
+  - 多開 key 或多開帳號不會提高上限。
+  - 想查今天還剩幾次：`curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY"`，看回傳的 `free_model_daily_requests` 欄位。
+- **省次數的方法**：開發時先用 `LABS_EVAL_SLICE=5` 只跑少量；快取命中的呼叫不會打到 API，也不計次。改 prompt 會讓所有呼叫重新計次，改解析或計分函式則不會。
+- **隱私**：OpenRouter 本身預設不記錄 prompt 和回覆，但請求最後由各模型的供應商處理，**兩個免費模型的供應商都會保留內容**：
+  - **Nvidia**（預設模型）：OpenRouter 的[供應商頁面](https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free/providers)寫明「Your use is logged for security purposes and to improve NVIDIA products and services」，並要求「please do not upload any confidential information or personal data」。用於改善產品的紀錄不會連到你的身分。沒有寫保存期限，也沒有明說是否拿來訓練模型。條款：[NVIDIA API Trial Terms of Service](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)、[NVIDIA Privacy Policy](https://www.nvidia.com/en-us/about-nvidia/privacy-policy/)。
+  - **Google AI Studio**（Gemma）：OpenRouter 標示它會保留 prompt；綁自己的 Google key 時也一樣，因為免費 key 沒有零資料保留合約。
+
+  結論：**只送虛構或公開的資料**。練習用的資料都是虛構的，沒有問題。
+- **共用額度擠爆（429 `rate-limited upstream`）**：免費版 Gemma 是所有人共用 Google 的同一份額度，尖峰時段常被用光。解法是到 [OpenRouter BYOK](https://openrouter.ai/workspaces/default/byok) 綁自己的 Google AI Studio key（[免費申請](https://aistudio.google.com/apikey)），程式不用改。設定時 Fallback 選「Fall back to OpenRouter's Google AI Studio capacity」，ZDR 選「Use OpenRouter's default」。
+- **花費永遠是 0**：`LABS_BUDGET_USD` 不會觸發，但帳本照樣記 token 數。
+- **能力比付費模型弱**：同一個練習換模型後分數差很多是正常的，記在實驗日誌裡，這本身也是很好的觀察。
+
 ## 每個練習的流程
 
 1. **讀**：看該階段 README 連到的筆記 `../notes/LectureX.md`
@@ -38,8 +76,8 @@ commit 前可以先跑 `git status` 確認一次。
 
 | 階段 | 練習 | 對應講次 | 狀態 |
 |---|---|---|---|
-| 0 基本功 | 0-1 LM 包裝層（快取／記帳／預算） | L1–2 | ⬜ |
-| | 0-2 上下文工程對照實驗 | L2 | ⬜ |
+| 0 基本功 | 0-1 LM 包裝層（快取／記帳／預算） | L1–2 | ✅ |
+| | 0-2 上下文工程對照實驗 | L2 | 進行中（30 封待跑） |
 | 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | ⬜ |
 | 2 工具 | 2-1 工具註冊表 + Schema 驗證 · 2-2 自製 MCP server | L4 | ⬜ |
 | 3 Agent loop ⭐ | 3-1 手寫 ReAct · 3-2 DSPy vs LangGraph · 3-3 Workflow 模式 · 3-4 上下文壓縮 | L5–6 | ⬜ |
@@ -58,7 +96,10 @@ commit 前可以先跑 `git status` 確認一次。
 
 | 日期 | 練習 | 改了什麼 | 分數 | 花費 | 觀察 |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V1 只有指令（baseline） | acc 0.00，無法解析 9/9 | $0（免費） | 模型其實 9 封都答對，但回覆是 `**urgent**` 加一段理由，parse_label 認不得。沒指定輸出格式，程式就沒辦法用模型的回答 |
+| 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V2 加 3 個 few-shot 範例 | acc 1.00 | $0（免費） | 範例的回答只有標籤，模型就照著只回一個字；陷阱信 e05、e10、e18 全對 |
+| 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V3 類別定義＋只輸出 JSON | acc 1.00 | $0（免費） | 陷阱信全對；樣本太小，看不出定義對陷阱信有沒有額外幫助 |
+| 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V4 類別定義＋先推理再回答 | acc 1.00 | $0（免費） | 陷阱信全對；和 V3 一樣，要等 30 封結果才能比較兩者差異 |
 
 ## 目錄
 

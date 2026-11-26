@@ -34,10 +34,37 @@ def test_score():
     assert s["per_label"]["spam"] == pytest.approx(0.0)
 
 
+def test_score_rejects_mismatched_lengths():
+    with pytest.raises(ValueError):
+        score(["urgent", "spam"], ["urgent"])
+
+
 def test_eval_data_is_balanced(monkeypatch):
     monkeypatch.delenv("LABS_EVAL_SLICE", raising=False)
+    monkeypatch.delenv("LABS_EVAL_IDS", raising=False)
     rows = load_emails()
     assert len(rows) == 30
     assert len({r["id"] for r in rows}) == 30, "id 不能重複"
     for label in ("urgent", "normal", "spam"):
         assert sum(r["label"] == label for r in rows) == 10
+
+
+def test_eval_ids_selects_given_emails_in_file_order(monkeypatch):
+    monkeypatch.delenv("LABS_EVAL_SLICE", raising=False)
+    monkeypatch.setenv("LABS_EVAL_IDS", "e22, e01,e11")
+    rows = load_emails()
+    assert [r["id"] for r in rows] == ["e01", "e11", "e22"]
+
+
+def test_eval_ids_rejects_unknown_id(monkeypatch):
+    monkeypatch.delenv("LABS_EVAL_SLICE", raising=False)
+    monkeypatch.setenv("LABS_EVAL_IDS", "e01,e99")
+    with pytest.raises(ValueError, match="e99"):
+        load_emails()
+
+
+def test_eval_ids_and_slice_cannot_both_be_set(monkeypatch):
+    monkeypatch.setenv("LABS_EVAL_IDS", "e01")
+    monkeypatch.setenv("LABS_EVAL_SLICE", "5")
+    with pytest.raises(ValueError, match="擇一"):
+        load_emails()
