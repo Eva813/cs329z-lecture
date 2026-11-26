@@ -95,6 +95,33 @@ def test_total_cost(make_lm):
     assert lm.total_cost() == pytest.approx(0.02)
 
 
+def test_empty_reply_is_not_cached_but_is_recorded(make_lm):
+    replies = iter(["", "real answer"])
+
+    def provider(model, messages, temperature, max_tokens):
+        return next(replies), Usage(input_tokens=1, output_tokens=0, cost_usd=0.01)
+
+    lm, _ = make_lm(provider=provider)
+    assert lm(MSGS) == ""
+    assert lm(MSGS) == "real answer", "空回覆不該被快取，下次要重新呼叫"
+    assert lm.total_cost() == pytest.approx(0.02), "空回覆也花了錢，照樣記帳"
+
+
+def test_corrupt_ledger_line_reports_line_number(make_lm):
+    lm, _ = make_lm()
+    lm(MSGS)
+    with lm.ledger_path.open("a", encoding="utf-8") as f:
+        f.write('{"cost_usd": 0.0')  # 模擬寫到一半被中斷
+    with pytest.raises(ValueError, match="第 2 行"):
+        lm.total_cost()
+
+
+def test_invalid_env_budget_names_the_variable(make_lm, monkeypatch):
+    monkeypatch.setenv("LABS_BUDGET_USD", "abc")
+    with pytest.raises(ValueError, match="LABS_BUDGET_USD"):
+        make_lm()
+
+
 # ---- 預算 ------------------------------------------------------------------
 
 def test_budget_blocks_new_calls(make_lm):
@@ -128,7 +155,7 @@ def test_scripted_lm():
 
 @pytest.mark.live
 def test_live_roundtrip():
-    lm = LM(max_tokens=20)
+    lm = LM(max_tokens=500)  # 留空間給會推理的模型
     text = lm([{"role": "user", "content": "只回答一個阿拉伯數字：1+1=?"}])
     print(f"\n模型回覆：{text!r}  累計花費 ${lm.total_cost():.5f}")
     assert "2" in text
