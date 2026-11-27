@@ -1,0 +1,20 @@
+{"id": "q01", "query": "how do I reset my password", "relevant": ["d01"], "kind": "keyword"}
+{"id": "q02", "query": "what does error E-1042 mean", "relevant": ["d03"], "kind": "keyword"}
+{"id": "q03", "query": "E-3307", "relevant": ["d24"], "kind": "keyword"}
+{"id": "q04", "query": "attachment is too large to upload", "relevant": ["d04"], "kind": "keyword"}
+{"id": "q05", "query": "export a notebook as a zip file", "relevant": ["d07"], "kind": "keyword"}
+{"id": "q06", "query": "cancel my pro subscription", "relevant": ["d10"], "kind": "keyword"}
+{"id": "q07", "query": "turn on two-factor authentication", "relevant": ["d02"], "kind": "keyword"}
+{"id": "q08", "query": "restore a deleted note from the trash", "relevant": ["d18"], "kind": "keyword"}
+{"id": "q09", "query": "share a note with a public link", "relevant": ["d16"], "kind": "keyword"}
+{"id": "q10", "query": "invite teammates to a shared notebook", "relevant": ["d17"], "kind": "keyword"}
+{"id": "q11", "query": "keyboard shortcut for the command palette", "relevant": ["d13"], "kind": "keyword"}
+{"id": "q12", "query": "filter search results by tag", "relevant": ["d14", "d15"], "kind": "keyword"}
+{"id": "q13", "query": "save a web page into a notebook", "relevant": ["d27"], "kind": "keyword"}
+{"id": "q14", "query": "dark mode", "relevant": ["d12"], "kind": "keyword"}
+{"id": "q15", "query": "get my money back", "relevant": ["d11"], "kind": "paraphrase"}
+{"id": "q16", "query": "I can't remember the secret words protecting my private diary", "relevant": ["d21"], "kind": "paraphrase"}
+{"id": "q17", "query": "too many phones and laptops on one account", "relevant": ["d24", "d09"], "kind": "paraphrase"}
+{"id": "q18", "query": "jotting things down on a plane with no wifi", "relevant": ["d05"], "kind": "paraphrase"}
+{"id": "q19", "query": "undo changes made last week", "relevant": ["d19"], "kind": "paraphrase"}
+{"id": "q20", "query": "wipe my profile and erase everything", "relevant": ["d26"], "kind": "paraphrase"}

@@ -1,0 +1,30 @@
+{"id": "d01", "title": "Reset your password", "text": "To reset your password, open Settings > Account and choose Reset Password. A reset link is emailed to you and expires after 30 minutes."}
+{"id": "d02", "title": "Two-factor authentication", "text": "Turn on two-factor authentication under Settings > Security. You can use an authenticator app or SMS codes as the second factor."}
+{"id": "d03", "title": "Error E-1042", "text": "Error E-1042 means the sync server rejected your login token. Sign out and sign in again to refresh the token."}
+{"id": "d04", "title": "Error E-2210", "text": "Error E-2210 appears when an attachment is larger than 25 MB. Compress the file or upload it to cloud storage and paste the link instead."}
+{"id": "d05", "title": "Offline mode", "text": "Notes you create offline are stored on the device and synced automatically the next time you connect to the internet."}
+{"id": "d06", "title": "Sync conflicts", "text": "When the same note is edited on two devices before syncing, Quillnote keeps both versions and marks the newer one as a conflict copy."}
+{"id": "d07", "title": "Export notes", "text": "You can export any note as PDF or Markdown from the Share menu. Exporting a whole notebook creates a ZIP archive."}
+{"id": "d08", "title": "Import from other apps", "text": "Import notes from plain text, Markdown, or HTML files by dragging them into the sidebar. Images inside HTML files are imported as attachments."}
+{"id": "d09", "title": "Plans and pricing", "text": "The Free plan includes 2 devices and 100 MB of storage. The Pro plan costs 5 dollars per month and adds unlimited devices and 20 GB of storage."}
+{"id": "d10", "title": "Cancel Pro", "text": "To cancel Pro, go to Settings > Billing and choose Cancel Subscription. You keep Pro features until the end of the current billing period."}
+{"id": "d11", "title": "Refunds", "text": "Refunds are available within 14 days of a charge. Contact support with your invoice number to request one."}
+{"id": "d12", "title": "Appearance", "text": "Switch between light and dark appearance under Settings > Appearance. Choose System to follow your operating system."}
+{"id": "d13", "title": "Keyboard shortcuts", "text": "Press Ctrl+K (Cmd+K on Mac) to open the command palette. Press Ctrl+Shift+F to search across all notebooks."}
+{"id": "d14", "title": "Search syntax", "text": "Search supports quotes for exact phrases, tag:work to filter by tag, and before:2026-01-01 to filter by date."}
+{"id": "d15", "title": "Tags", "text": "Add tags to a note by typing # followed by the tag name. Tags can be nested with a slash, such as #work/meetings."}
+{"id": "d16", "title": "Public links", "text": "Share a note by creating a public link from the Share menu. Anyone with the link can read the note but cannot edit it."}
+{"id": "d17", "title": "Shared notebooks", "text": "Invite teammates to a shared notebook by email. Members with the editor role can change notes; viewers can only read them."}
+{"id": "d18", "title": "Trash", "text": "Deleted notes move to the Trash and are kept for 30 days. Open Trash from the sidebar to restore a note before it is removed permanently."}
+{"id": "d19", "title": "Version history", "text": "Pro users can view the version history of a note and roll back to any version saved in the last 90 days."}
+{"id": "d20", "title": "Encryption", "text": "Notes are encrypted in transit with TLS and at rest with AES-256. End-to-end encrypted notebooks require a separate passphrase."}
+{"id": "d21", "title": "Lost passphrase", "text": "If you forget the passphrase of an end-to-end encrypted notebook, the notes cannot be recovered. Support cannot reset it for you."}
+{"id": "d22", "title": "Home screen widget", "text": "On Android and iOS you can add a home screen widget that opens a new note with one tap."}
+{"id": "d23", "title": "Voice notes", "text": "Record a voice note with the microphone button. Recordings are transcribed to text automatically on the Pro plan."}
+{"id": "d24", "title": "Error E-3307", "text": "Error E-3307 means the device limit of your plan has been reached. Remove an old device under Settings > Devices or upgrade to Pro."}
+{"id": "d25", "title": "Storage full", "text": "When your storage quota is full, new attachments cannot be uploaded. Empty the Trash or delete large attachments to free up space."}
+{"id": "d26", "title": "Delete your account", "text": "Deleting your account removes all notes and attachments within 7 days. This action cannot be undone."}
+{"id": "d27", "title": "Web clipper", "text": "The browser extension saves web pages, selected text, or screenshots directly into a notebook of your choice."}
+{"id": "d28", "title": "Reminders", "text": "Set a reminder on a note to get a notification at a chosen date and time. Reminders sync across all your devices."}
+{"id": "d29", "title": "Templates", "text": "Create a template from any note and reuse it for meeting minutes, journals, or checklists."}
+{"id": "d30", "title": "Your data", "text": "Your data is stored in data centers in the region you chose at sign-up. You can download a full copy of your data from Settings > Privacy."}

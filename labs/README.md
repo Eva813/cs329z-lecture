@@ -78,7 +78,7 @@ commit 前可以先跑 `git status` 確認一次。
 |---|---|---|---|
 | 0 基本功 | 0-1 LM 包裝層（快取／記帳／預算） | L1–2 | ✅ |
 | | 0-2 上下文工程對照實驗 | L2 | 進行中（30 封待跑） |
-| 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | ⬜ |
+| 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | 1-1 ✅ |
 | 2 工具 | 2-1 工具註冊表 + Schema 驗證 · 2-2 自製 MCP server | L4 | ⬜ |
 | 3 Agent loop ⭐ | 3-1 手寫 ReAct · 3-2 DSPy vs LangGraph · 3-3 Workflow 模式 · 3-4 上下文壓縮 | L5–6 | ⬜ |
 | 4 記憶 | 4-1 MemGPT 風格 · 4-2 Mem0 風格 | L7 | ⬜ |
@@ -100,6 +100,8 @@ commit 前可以先跑 `git status` 確認一次。
 | 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V2 加 3 個 few-shot 範例 | acc 1.00 | $0（免費） | 範例的回答只有標籤，模型就照著只回一個字；陷阱信 e05、e10、e18 全對 |
 | 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V3 類別定義＋只輸出 JSON | acc 1.00 | $0（免費） | 陷阱信全對；樣本太小，看不出定義對陷阱信有沒有額外幫助 |
 | 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V4 類別定義＋先推理再回答 | acc 1.00 | $0（免費） | 陷阱信全對；和 V3 一樣，要等 30 封結果才能比較兩者差異 |
+| 2026-11-27 | 1-1 手寫 BM25（20 個 query，k1=1.5、b=0.75） | baseline | 全部 Recall@5 0.75、MRR 0.72；keyword（14）Recall@5 1.00、MRR 0.96；paraphrase（6）Recall@5 0.17、MRR 0.17 | $0（離線） | keyword 幾乎全對，paraphrase 幾乎全錯（q20「wipe my profile and erase everything」完全沒結果）：詞對不上 BM25 就找不到，這是 1-2 要加 embedding 的理由 |
+| 2026-11-27 | 1-1 手寫 BM25 | 和 rank_bm25 對照（`--compare`） | 第 1 名相同 20/20、前 5 名相同 20/20 | $0（離線） | 排名一樣，但自己的分數每題都略高（q01：9.432 vs 9.201），因為 Lucene 版 IDF 多了「1 +」 |
 
 ## 目錄
 
