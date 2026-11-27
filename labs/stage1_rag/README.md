@@ -2,7 +2,7 @@
 
 筆記：[Lecture3.md](../../notes/Lecture3.md) · [RAG-實作入門.md](../../notes/RAG-實作入門.md)
 
-> 1-1、1-2 已有骨架；1-3 尚未建立，開始時請 Claude 依照同樣的格式建立。
+> 1-1、1-2、1-3 都已有骨架。
 
 ## 1-1 手寫 BM25
 
@@ -56,5 +56,29 @@ uv run --system-certs python -m stage1_rag.hybrid --query "dark mode"   # 單一
 
 ## 1-3 Agentic RAG
 
-- **做什麼**：把檢索包成工具，讓模型自己決定查不查、查什麼、要不要再查。
-- **驗收**：多跳問題的準確率和一次性 RAG 比較；檢查引用是否真的出自檢索結果。
+檔案：[`agentic.py`](agentic.py)（3 個 TODO）、資料：[`data/multihop.jsonl`](data/multihop.jsonl)（8 題多跳問題），文件和 1-1 相同。
+
+```bash
+uv run pytest stage1_rag/test_agentic.py                                   # 照順序做到綠燈：parse_action → run_agent → check_citations
+LABS_EVAL_IDS=m01,m07 uv run --system-certs python -m stage1_rag.agentic   # 先試 2 題（橋接、並列各一）
+uv run --system-certs python -m stage1_rag.agentic                         # 全部 8 題：一次性 RAG vs agentic
+uv run --system-certs python -m stage1_rag.agentic --show m01              # 看某一題 agent 每一步查了什麼
+```
+
+- **做什麼**：把檢索包成工具，讓模型自己決定查不查、查什麼、要不要再查。模型每一輪回 `SEARCH: ...` 或 `ANSWER: ... / SOURCES: ...`，程式負責執行檢索、把結果送回去。這就是最小的 agent loop，3-1 的 ReAct 會再擴充它。
+- **對照組**：一次性 RAG（`one_shot_answer`，已完成），拿問題本身檢索一次、回答一次。
+- **檢索預設用 BM25、k=3**：BM25 完全離線，不占免費次數。k 刻意設小，一次查不完才看得出多跳的差別。可以用 `--retriever dense` 換成 embedding（每次 SEARCH 多一次 embedding 呼叫）。
+- **題目分兩型**：
+  - 6 題 `bridge`（橋接）：題目只提到第一篇的內容，第二篇要讀完第一篇才知道該查什麼。例如 m01：E-3307 → d24 說要升級 Pro → 再查 d09 才知道 Pro 的價格。
+  - 2 題 `parallel`（並列）：兩篇的關鍵字都在題目裡，一次檢索就找得到。這兩題是對照組。
+  - 已用 BM25 離線確認：一次檢索在 bridge 題最多只找到 1 篇正解，parallel 題 2 篇都找得到。
+- **輸出的欄位**：對＝答案命中關鍵字；證據＝正解文件被檢索到的比例；引用＝正解文件被引用的比例；編造＝引用了檢索結果裡沒有的文件。
+- **驗收**：分 bridge、parallel 兩型，把兩種方法的準確率、證據召回、編造引用數和模型呼叫次數記到[實驗日誌](../README.md#實驗日誌)。
+- **免費次數**：一次性 RAG 每題 1 次，agentic 每題最多 4 次，8 題最多 40 次，在每天 50 次的上限內。結果有快取，重跑不占次數；但改了 prompt 或 `parse_action` 讓對話內容不同，就會重新呼叫。
+
+**完成後想一想**
+- agentic 在 bridge 題贏了多少？在 parallel 題有沒有贏？多花的模型呼叫值不值得？
+- 用 `--show` 看一題 agent 答錯的題目：是沒查到（證據＝0），還是查到了卻答錯？兩種錯要用不同的方法修。
+- 有沒有「編造引用」？模型引用了沒看過的文件時，答案還能信嗎？如果要擋下來，程式應該怎麼做？
+- 步數用完還沒回答（answer＝None）的題目，是在原地打轉（重複同一個 query）還是方向錯了？如果最後一步強迫它回答，結果會更好還是只是猜？
+- 這裡的評分只看關鍵字。舉一個「關鍵字命中但答案其實錯」的例子（7-2 會改用 LLM judge）。
