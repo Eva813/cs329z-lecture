@@ -78,7 +78,7 @@ commit 前可以先跑 `git status` 確認一次。
 |---|---|---|---|
 | 0 基本功 | 0-1 LM 包裝層（快取／記帳／預算） | L1–2 | ✅ |
 | | 0-2 上下文工程對照實驗 | L2 | 進行中（30 封待跑） |
-| 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | 1-1 ✅ |
+| 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | 1-1 ✅ · 1-2 ✅ |
 | 2 工具 | 2-1 工具註冊表 + Schema 驗證 · 2-2 自製 MCP server | L4 | ⬜ |
 | 3 Agent loop ⭐ | 3-1 手寫 ReAct · 3-2 DSPy vs LangGraph · 3-3 Workflow 模式 · 3-4 上下文壓縮 | L5–6 | ⬜ |
 | 4 記憶 | 4-1 MemGPT 風格 · 4-2 Mem0 風格 | L7 | ⬜ |
@@ -102,6 +102,8 @@ commit 前可以先跑 `git status` 確認一次。
 | 2026-11-26 | 0-2（9 封小樣本，nemotron-3-ultra:free） | V4 類別定義＋先推理再回答 | acc 1.00 | $0（免費） | 陷阱信全對；和 V3 一樣，要等 30 封結果才能比較兩者差異 |
 | 2026-11-27 | 1-1 手寫 BM25（20 個 query，k1=1.5、b=0.75） | baseline | 全部 Recall@5 0.75、MRR 0.72；keyword（14）Recall@5 1.00、MRR 0.96；paraphrase（6）Recall@5 0.17、MRR 0.17 | $0（離線） | keyword 幾乎全對，paraphrase 幾乎全錯（q20「wipe my profile and erase everything」完全沒結果）：詞對不上 BM25 就找不到，這是 1-2 要加 embedding 的理由 |
 | 2026-11-27 | 1-1 手寫 BM25 | 和 rank_bm25 對照（`--compare`） | 第 1 名相同 20/20、前 5 名相同 20/20 | $0（離線） | 排名一樣，但自己的分數每題都略高（q01：9.432 vs 9.201），因為 Lucene 版 IDF 多了「1 +」 |
+| 2026-11-27 | 1-2 混合檢索（20 個 query，nemotron-3.5-embed-1b:free，RRF k=60，各取 20 名候選） | 三種檢索器對照 | 全部 R@5／MRR：bm25 0.75／0.72、dense **1.00／0.95**、hybrid 0.95／0.89；paraphrase R@5：bm25 0.17、dense 1.00、hybrid 0.83；keyword 三者都是 1.00／0.96 | $0.00002（免費） | dense 把 paraphrase 全救回來，keyword 也全對；混合反而比 dense 差，只輸在 q17 |
+| 2026-11-27 | 1-2 混合檢索 | 用 `--query` 查 q17「too many phones and laptops on one account」 | hybrid R@5 0.00（dense 1.00） | $0（快取） | 正解 d24 在 dense 排第 1，但 BM25 一個字都沒對上，沒有列出它，只拿到 1/61；BM25 靠「account」把 d26、d01 等錯的文件排前面，這些文件兩邊都加分，d24 掉到第 6。RRF 獎勵兩邊一致，但其中一邊錯了時，這種一致也是錯的。可以試：加權 RRF（dense 權重高）或調大 k |
 
 ## 目錄
 
