@@ -79,7 +79,7 @@ commit 前可以先跑 `git status` 確認一次。
 | 0 基本功 | 0-1 LM 包裝層（快取／記帳／預算） | L1–2 | ✅ |
 | | 0-2 上下文工程對照實驗 | L2 | 進行中（30 封待跑） |
 | 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | ✅ |
-| 2 工具 | 2-1 工具註冊表 + Schema 驗證 · 2-2 自製 MCP server | L4 | ⬜ |
+| 2 工具 | 2-1 工具註冊表 + Schema 驗證 · 2-2 自製 MCP server | L4 | 2-1 ✅ |
 | 3 Agent loop ⭐ | 3-1 手寫 ReAct · 3-2 DSPy vs LangGraph · 3-3 Workflow 模式 · 3-4 上下文壓縮 | L5–6 | ⬜ |
 | 4 記憶 | 4-1 MemGPT 風格 · 4-2 Mem0 風格 | L7 | ⬜ |
 | 5 多 agent／優化 | 5-1 單 vs 多 agent · 5-2 Best-of-N · 5-3 Prompt 優化 | L8–9 | ⬜ |
@@ -106,6 +106,8 @@ commit 前可以先跑 `git status` 確認一次。
 | 2026-11-27 | 1-2 混合檢索 | 用 `--query` 查 q17「too many phones and laptops on one account」 | hybrid R@5 0.00（dense 1.00） | $0（快取） | 正解 d24 在 dense 排第 1，但 BM25 一個字都沒對上，沒有列出它，只拿到 1/61；BM25 靠「account」把 d26、d01 等錯的文件排前面，這些文件兩邊都加分，d24 掉到第 6。RRF 獎勵兩邊一致，但其中一邊錯了時，這種一致也是錯的。可以試：加權 RRF（dense 權重高）或調大 k |
 | 2026-11-30 | 1-3 Agentic RAG（8 題多跳，nemotron-3-ultra:free，BM25，k=3，max_steps=4） | 一次性 RAG vs agentic | 準確率：bridge（6）one-shot **0.00** → agentic **1.00**；parallel（2）兩者都是 1.00。證據召回：one-shot 0.56、agentic 0.88。編造引用都是 0。模型呼叫：8 次 vs 18 次 | $0（免費） | bridge 題 agentic 全對，但 6 題只有 m01、m05 查了兩次；其他題第一次就寫出涵蓋兩篇的 query（m04「voice recording transcription pricing cost」），贏在改寫 query，不是多跳。m06 原句和文件用字不同，one-shot 證據 0，agentic 改寫成「sync conflict offline」兩篇都找到，和 1-2 的 paraphrase 問題相呼應。parallel 題 agentic 只是多花一倍呼叫 |
 | 2026-11-30 | 1-3 Agentic RAG | 檢查題目設計 | m03、m05 證據 0.50 也答對 | $0（快取） | 出題漏洞：m03 光看 d24 就能答，m05 模型自己假設圖片會變成附件，第二篇都不是非用不可。真正需要兩篇的 bridge 題約 4 題；one-shot 全錯也有一部分是因為題目刻意挑了 BM25 會漏掉的，不能直接推論實際使用時 agentic 都會贏這麼多 |
+| 2026-12-01 | 2-1 工具註冊表（離線，不呼叫模型） | 完成 5 個 TODO，跑 `pytest stage2_tools` | 43/43 通過 | $0（離線） | 最容易漏的是 bool 陷阱：`isinstance(True, int)` 是 True，`_json_type_name` 要先判斷 bool，`Literal` 也要用 `type() is` 比對，`Literal[1, True]` 才會被當成混用型別擋下來 |
+| 2026-12-01 | 2-1 工具註冊表 | 跑示範：7 個寫死的呼叫（傳錯 → 修正） | 錯誤 4 次、成功 3 次，程式都沒有當掉 | $0（離線） | 參數錯誤的訊息很具體：`k: expected integer, got string`、`currency: must be one of 'USD', 'EUR', 'TWD', got 'JPY'`，模型照著改就好；不存在的工具會列出可用的工具。最弱的是 `get_doc("d99")` 只回 `KeyError: 'd99'`，模型看不出要先用 search_docs 查 id。應該改工具本身，回傳「找不到 d99，請先用 search_docs 查文件 id」 |
 
 ## 目錄
 

@@ -19,7 +19,7 @@ package = false   # 不打包，直接從 labs/ 根目錄 import common、stageX
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["tests", "stage0_basics", "stage1_rag"]
+testpaths = ["tests", "stage0_basics", "stage1_rag", "stage2_tools"]
 addopts = "-m 'not live' -q"
 markers = [
     "live: 會真的呼叫模型、會花錢（用 `uv run pytest -m live -s` 執行）",
