@@ -31,10 +31,18 @@ uv run python -m stage2_tools.registry        # 看 Quillnote 工具產生的 sc
 
 **完成後想一想**
 - 示範裡的錯誤訊息，模型讀了真的知道怎麼改嗎？如果只回「invalid arguments」，會發生什麼事？
+  - **答**：應該可以，但還沒驗證。訊息有寫出哪個參數錯、期望什麼、實際收到什麼（`k: expected integer, got string`、`currency: must be one of 'USD', 'EUR', 'TWD', got 'JPY'`），幾乎就是修正的方法。不過示範裡的「修正」是我自己寫死的，模型會不會真的照著改，要等 3-1 接上真的模型才知道。如果只回「invalid arguments」，模型不知道是哪個參數錯、錯在哪，只能亂猜重試，可能一直犯同樣的錯，把步數用完。
 - 工具說明（description）寫得含糊，模型會怎麼用錯？在 `search_docs` 的 docstring 裡，哪一句最能幫助模型決定要不要用它？
+  - **答**：說明含糊時，模型可能在不需要的時候呼叫工具、該用的時候沒用、選錯工具（例如直接用 `get_doc` 猜 id，而不是先 `search_docs`），或是傳錯參數（不知道 `query` 要寫關鍵字還是整句問題）。最有幫助的是第一句摘要「Search the Quillnote help articles and return the top matches.」，`function_to_schema` 會把它變成 `description`，它說明了範圍（Quillnote 說明文件）和回傳什麼（最相關的幾篇），模型靠它判斷問題是不是該查文件。`Args:` 的說明則會變成各參數的 `description`，幫助模型決定怎麼填參數，例如 `get_doc` 的「Article id from search_docs, such as d09」同時告訴模型 id 從哪裡來、長什麼樣子。
 - `get_doc("d99")` 回傳的是 `KeyError: 'd99'`。這對模型來說夠清楚嗎？要怎麼改工具本身，讓錯誤訊息更有用？
+  - **答**：不夠清楚。`KeyError` 是 Python 的內部細節，模型只知道 d99 有問題，不知道是 id 不存在，也不知道下一步該做什麼。應該在工具裡自己檢查，回傳能照著做的訊息，例如 `No article with id 'd99'. Valid ids look like d01–d30; use search_docs to find the right one.`：說明錯在哪、正確的格式、下一步用哪個工具。不需要把整份 id 對照表放進訊息；文件很多時，指引模型回頭用 `search_docs` 比較省 token。
 - 為什麼要設 `additionalProperties: false`？模型多傳一個 `limit` 參數，靜靜忽略和回報錯誤，哪個比較好？
+  - **答**：設成 false 是告訴模型「參數只有這些」，並讓驗證擋下多傳的參數。回報錯誤比較好。靜靜忽略的話，模型以為 `limit: 5` 有作用，實際只拿到預設的 3 篇，它不會發現自己用錯，結果默默變差，而且很難除錯。回報錯誤時，訊息會列出可用的參數（`allowed: query, k`），模型下一次就會改用 `k`。
 - 這份註冊表還不支援 `str | None` 這種選填型別。要支援的話，`type_to_schema` 和 `validate_arguments` 各要改什麼？
+  - **答**：
+    - `type_to_schema`：`str | None` 的 `typing.get_origin` 是 `types.UnionType`（`Optional[str]` 是 `typing.Union`），`get_args` 是 `(str, NoneType)`。在判斷 `list`、`Literal` 的地方加一個分支：拿掉 `NoneType` 後剩下剛好一個型別，就先轉那個型別，再把 `type` 改成陣列，`str | None` → `{"type": ["string", "null"]}`。剩下不只一個型別（例如 `int | str`）就照樣拋出 `TypeError`。
+    - `validate_arguments`：`_check_value` 現在假設 `schema["type"]` 是單一字串，要改成也接受陣列，只要值符合其中一個型別就算對；`_ACCEPTED_TYPES` 也要加上 `"null": frozenset({"null"})`。值是 `None` 時直接通過，不用再檢查 `enum` 和 `items`。
+    - 注意「選填」和「可以是 null」是兩件事：`x: str | None = None` 因為有預設值，`function_to_schema` 本來就不會放進 `required`；`x: str | None` 沒有預設值時，還是必填，只是可以傳 null。
 
 ## 2-2 自製 MCP server
 
