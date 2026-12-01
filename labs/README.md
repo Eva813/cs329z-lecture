@@ -78,7 +78,7 @@ commit 前可以先跑 `git status` 確認一次。
 |---|---|---|---|
 | 0 基本功 | 0-1 LM 包裝層（快取／記帳／預算） | L1–2 | ✅ |
 | | 0-2 上下文工程對照實驗 | L2 | 進行中（30 封待跑） |
-| 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | 1-1 ✅ · 1-2 ✅ |
+| 1 RAG | 1-1 手寫 BM25 · 1-2 混合檢索 + RRF · 1-3 Agentic RAG | L3 | ✅ |
 | 2 工具 | 2-1 工具註冊表 + Schema 驗證 · 2-2 自製 MCP server | L4 | ⬜ |
 | 3 Agent loop ⭐ | 3-1 手寫 ReAct · 3-2 DSPy vs LangGraph · 3-3 Workflow 模式 · 3-4 上下文壓縮 | L5–6 | ⬜ |
 | 4 記憶 | 4-1 MemGPT 風格 · 4-2 Mem0 風格 | L7 | ⬜ |
@@ -104,6 +104,8 @@ commit 前可以先跑 `git status` 確認一次。
 | 2026-11-27 | 1-1 手寫 BM25 | 和 rank_bm25 對照（`--compare`） | 第 1 名相同 20/20、前 5 名相同 20/20 | $0（離線） | 排名一樣，但自己的分數每題都略高（q01：9.432 vs 9.201），因為 Lucene 版 IDF 多了「1 +」 |
 | 2026-11-27 | 1-2 混合檢索（20 個 query，nemotron-3.5-embed-1b:free，RRF k=60，各取 20 名候選） | 三種檢索器對照 | 全部 R@5／MRR：bm25 0.75／0.72、dense **1.00／0.95**、hybrid 0.95／0.89；paraphrase R@5：bm25 0.17、dense 1.00、hybrid 0.83；keyword 三者都是 1.00／0.96 | $0.00002（免費） | dense 把 paraphrase 全救回來，keyword 也全對；混合反而比 dense 差，只輸在 q17 |
 | 2026-11-27 | 1-2 混合檢索 | 用 `--query` 查 q17「too many phones and laptops on one account」 | hybrid R@5 0.00（dense 1.00） | $0（快取） | 正解 d24 在 dense 排第 1，但 BM25 一個字都沒對上，沒有列出它，只拿到 1/61；BM25 靠「account」把 d26、d01 等錯的文件排前面，這些文件兩邊都加分，d24 掉到第 6。RRF 獎勵兩邊一致，但其中一邊錯了時，這種一致也是錯的。可以試：加權 RRF（dense 權重高）或調大 k |
+| 2026-11-30 | 1-3 Agentic RAG（8 題多跳，nemotron-3-ultra:free，BM25，k=3，max_steps=4） | 一次性 RAG vs agentic | 準確率：bridge（6）one-shot **0.00** → agentic **1.00**；parallel（2）兩者都是 1.00。證據召回：one-shot 0.56、agentic 0.88。編造引用都是 0。模型呼叫：8 次 vs 18 次 | $0（免費） | bridge 題 agentic 全對，但 6 題只有 m01、m05 查了兩次；其他題第一次就寫出涵蓋兩篇的 query（m04「voice recording transcription pricing cost」），贏在改寫 query，不是多跳。m06 原句和文件用字不同，one-shot 證據 0，agentic 改寫成「sync conflict offline」兩篇都找到，和 1-2 的 paraphrase 問題相呼應。parallel 題 agentic 只是多花一倍呼叫 |
+| 2026-11-30 | 1-3 Agentic RAG | 檢查題目設計 | m03、m05 證據 0.50 也答對 | $0（快取） | 出題漏洞：m03 光看 d24 就能答，m05 模型自己假設圖片會變成附件，第二篇都不是非用不可。真正需要兩篇的 bridge 題約 4 題；one-shot 全錯也有一部分是因為題目刻意挑了 BM25 會漏掉的，不能直接推論實際使用時 agentic 都會贏這麼多 |
 
 ## 目錄
 
