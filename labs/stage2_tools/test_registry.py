@@ -7,7 +7,7 @@ type_to_schema → function_to_schema → validate_arguments → ToolRegistry.to
 最後的 Quillnote 示範工具會用到全部五個函式，全做完才會綠燈。
 """
 
-from typing import Literal
+from typing import Literal, Optional
 
 import pytest
 
@@ -299,3 +299,78 @@ def test_quillnote_tools_end_to_end():
     assert registry.call("get_doc", {"doc_id": "d99"}).content == "Error: tool 'get_doc' failed: KeyError: 'd99'"
     assert registry.call("convert_price", {"amount": 5, "currency": "TWD"}) == ToolResult(True, "160.00 TWD")
     assert not registry.call("convert_price", {"amount": 5, "currency": "JPY"}).ok
+
+
+# ---- 選做：可以是 null 的型別（X | None）------------------------------------------
+#
+#     uv run pytest stage2_tools -k nullable
+#
+# 這一段是選做，沒做的話這幾個測試會是紅燈，不影響前面的練習。
+
+
+@pytest.mark.parametrize("annotation, expected", [
+    (str | None, {"type": ["string", "null"]}),
+    (Optional[int], {"type": ["integer", "null"]}),  # noqa: UP045 刻意測舊寫法
+    (list[str] | None, {"type": ["array", "null"], "items": {"type": "string"}}),
+    (Literal["light", "dark"] | None, {"type": ["string", "null"], "enum": ["light", "dark", None]}),
+])
+def test_nullable_type_to_schema(annotation, expected):
+    assert type_to_schema(annotation) == expected
+
+
+@pytest.mark.parametrize("annotation", [int | str, int | str | None, dict | None])
+def test_nullable_rejects_real_unions(annotation):
+    with pytest.raises(TypeError):
+        type_to_schema(annotation)
+
+
+def test_nullable_optional_vs_required():
+    def lookup(word: str, lang: str | None, limit: int | None = None) -> str:
+        """Look up a word."""
+        return word
+
+    schema = function_to_schema(lookup)["inputSchema"]
+    assert schema["properties"]["lang"] == {"type": ["string", "null"]}
+    assert schema["properties"]["limit"] == {"type": ["integer", "null"], "default": None}
+    # 有預設值才是選填；lang 可以傳 null，但不能不傳
+    assert schema["required"] == ["word", "lang"]
+
+
+NULLABLE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "lang": {"type": ["string", "null"]},
+        "tags": {"type": ["array", "null"], "items": {"type": "string"}},
+        "mode": {"type": ["string", "null"], "enum": ["light", "dark", None]},
+    },
+    "required": [],
+    "additionalProperties": False,
+}
+
+
+def test_nullable_accepts_value_or_null():
+    assert validate_arguments(NULLABLE_SCHEMA, {"lang": "zh", "tags": ["a"], "mode": "dark"}) == []
+    assert validate_arguments(NULLABLE_SCHEMA, {"lang": None, "tags": None, "mode": None}) == []
+
+
+@pytest.mark.parametrize("arguments, expected", [
+    ({"lang": 3}, "lang: expected string or null, got integer"),
+    ({"tags": "a,b"}, "tags: expected array or null, got string"),
+    ({"tags": ["a", None]}, "tags[1]: expected string, got null"),  # 元素本身不能是 null
+    ({"mode": "blue"}, "mode: must be one of 'light', 'dark', None, got 'blue'"),
+])
+def test_nullable_reports_errors(arguments, expected):
+    assert validate_arguments(NULLABLE_SCHEMA, arguments) == [expected]
+
+
+def test_nullable_end_to_end():
+    registry = ToolRegistry()
+
+    @registry.tool
+    def greet(name: str, title: str | None = None) -> str:
+        """Greet someone."""
+        return f"Hello {title + ' ' if title else ''}{name}"
+
+    assert registry.call("greet", {"name": "Eva", "title": None}) == ToolResult(True, "Hello Eva")
+    assert registry.call("greet", {"name": "Eva", "title": "Dr."}) == ToolResult(True, "Hello Dr. Eva")
+    assert not registry.call("greet", {"name": "Eva", "title": 1}).ok

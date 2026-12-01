@@ -41,6 +41,7 @@ from __future__ import annotations
 import inspect
 import json
 import re
+import types
 import typing
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -108,9 +109,37 @@ def type_to_schema(annotation: Any) -> dict[str, Any]:
       * _SIMPLE_TYPES 已經準備好四種基本型別的對照。
       * typing.get_origin(list[str]) 是 list，typing.get_args(list[str]) 是 (str,)。
       * typing.get_origin(Literal["a", "b"]) 是 Literal，get_args 是 ("a", "b")。
+
+    選做（已完成）：可以是 null 的型別：
+      X | None → 先轉 X，再把 "type" 改成 [X 的 type, "null"]：
+        str | None           → {"type": ["string", "null"]}
+        Optional[int]        → {"type": ["integer", "null"]}
+        list[str] | None     → {"type": ["array", "null"], "items": {"type": "string"}}
+        Literal["a"] | None  → {"type": ["string", "null"], "enum": ["a", None]}
+          （enum 也要加上 None：JSON Schema 的 enum 會把不在清單裡的值擋掉，null 也一樣）
+      拿掉 NoneType 後不是剛好剩一個型別（int | str、int | str | None）→ TypeError。
+
+    選做提示：
+      * str | None 的 origin 是 types.UnionType（要 import types）；
+        Optional[str] 和 Literal["a"] | None 的 origin 卻是 typing.Union。兩種都要認得。
+      * get_args(str | None) 是 (str, NoneType)；NoneType 就是 type(None)。
+      * 這個分支要放在哪裡？想想 X 本身可能是 list 或 Literal，要先處理 X 再加上 "null"。
     """
     origin = typing.get_origin(annotation)
     args = typing.get_args(annotation)
+
+    # X | None：str | None 的 origin 是 types.UnionType，Optional[str]、Literal[...] | None 是 typing.Union
+    if origin in (types.UnionType, typing.Union):
+        non_null = [a for a in args if a is not type(None)]
+        # 沒有 None（int | str），或拿掉 None 後不只一個型別（int | str | None），都不支援
+        if len(non_null) == len(args) or len(non_null) != 1:
+            raise TypeError(f"Unsupported union type: {annotation!r} (only X | None is supported)")
+        schema = type_to_schema(non_null[0])  # 遞迴：X 可能是 list 或 Literal，先照原本的規則轉
+        schema["type"] = [schema["type"], "null"]
+        if "enum" in schema:
+            # enum 會擋掉不在清單裡的值，不加 None 的話 null 會被擋下來
+            schema["enum"] = [*schema["enum"], None]
+        return schema
 
     if annotation in _SIMPLE_TYPES:
         return {"type": _SIMPLE_TYPES[annotation]}
@@ -216,21 +245,36 @@ _ACCEPTED_TYPES: dict[str, frozenset[str]] = {
     "number": frozenset({"integer", "number"}),
     "boolean": frozenset({"boolean"}),
     "array": frozenset({"array"}),
+    "null": frozenset({"null"}),
 }
 
 
 def _check_value(path: str, value: Any, schema: dict[str, Any]) -> list[str]:
-    """檢查一個值符不符合一個 property schema，回傳錯誤訊息；path 是訊息開頭的參數名稱。"""
-    expected = schema["type"]
+    """檢查一個值符不符合一個 property schema，回傳錯誤訊息；path 是訊息開頭的參數名稱。
+
+    選做（已完成）：可以是 null 的型別：
+      schema["type"] 可能是字串 "string"，也可能是陣列 ["string", "null"]。
+        * 值符合陣列裡任一個型別就算對；都不符合時，訊息用 " or " 連接：
+            "lang: expected string or null, got integer"
+        * _ACCEPTED_TYPES 也要加上 "null"。
+        * 值是 None 而且允許 null 時，就不用再檢查 items（None 沒有元素可以檢查）。
+          enum 照常檢查：type_to_schema 已經把 None 加進 enum 了。
+      陣列裡的元素還是照原本的規則：list[str] | None 允許整個參數是 null，
+      但 ["a", None] 的第 1 個元素仍然是錯的（"tags[1]: expected string, got null"）。
+    """
+    # type 可能是 "string"，也可能是 ["string", "null"]；一律轉成清單，符合任一個就算對
+    raw_type = schema["type"]
+    expected: list[str] = raw_type if isinstance(raw_type, list) else [raw_type]
     got = _json_type_name(value)
-    if got not in _ACCEPTED_TYPES[expected]:
-        return [f"{path}: expected {expected}, got {got}"]
+    if not any(got in _ACCEPTED_TYPES[t] for t in expected):
+        return [f"{path}: expected {' or '.join(expected)}, got {got}"]
 
     if "enum" in schema and value not in schema["enum"]:
         allowed = ", ".join(repr(v) for v in schema["enum"])
         return [f"{path}: must be one of {allowed}, got {value!r}"]
 
-    if expected == "array":
+    # 看「值」是不是陣列，而不是看 schema：["array", "null"] 收到 None 時不用檢查元素
+    if got == "array":
         errors: list[str] = []
         for i, item in enumerate(value):
             errors.extend(_check_value(f"{path}[{i}]", item, schema["items"]))

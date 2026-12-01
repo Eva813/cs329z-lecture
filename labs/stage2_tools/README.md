@@ -41,8 +41,19 @@ uv run python -m stage2_tools.registry        # 看 Quillnote 工具產生的 sc
 - 這份註冊表還不支援 `str | None` 這種選填型別。要支援的話，`type_to_schema` 和 `validate_arguments` 各要改什麼？
   - **答**：
     - `type_to_schema`：`str | None` 的 `typing.get_origin` 是 `types.UnionType`（`Optional[str]` 是 `typing.Union`），`get_args` 是 `(str, NoneType)`。在判斷 `list`、`Literal` 的地方加一個分支：拿掉 `NoneType` 後剩下剛好一個型別，就先轉那個型別，再把 `type` 改成陣列，`str | None` → `{"type": ["string", "null"]}`。剩下不只一個型別（例如 `int | str`）就照樣拋出 `TypeError`。
-    - `validate_arguments`：`_check_value` 現在假設 `schema["type"]` 是單一字串，要改成也接受陣列，只要值符合其中一個型別就算對；`_ACCEPTED_TYPES` 也要加上 `"null": frozenset({"null"})`。值是 `None` 時直接通過，不用再檢查 `enum` 和 `items`。
+    - `validate_arguments`：`_check_value` 現在假設 `schema["type"]` 是單一字串，要改成也接受陣列，只要值符合其中一個型別就算對；`_ACCEPTED_TYPES` 也要加上 `"null": frozenset({"null"})`。值是 `None` 時不用檢查 `items`（沒有元素可以檢查）；`enum` 照常檢查，所以 `type_to_schema` 要把 `None` 加進 enum。
     - 注意「選填」和「可以是 null」是兩件事：`x: str | None = None` 因為有預設值，`function_to_schema` 本來就不會放進 `required`；`x: str | None` 沒有預設值時，還是必填，只是可以傳 null。
+
+**選做：實作 `X | None`（已完成）**
+
+```bash
+uv run pytest stage2_tools -k nullable          # 選做的 14 個測試
+uv run pytest stage2_tools -k "not nullable"    # 確認原本的 43 個沒被改壞
+```
+
+- **改了哪裡**：`type_to_schema` 加一個 Union 分支；`_ACCEPTED_TYPES` 加上 `"null"`；`_check_value` 把 `type` 一律轉成清單，元素檢查改看值本身（`got == "array"`）。兩個函式的 docstring 標了「選做（已完成）」。
+- **練什麼**：`types.UnionType` 和 `typing.Union` 兩種 origin、遞迴（先轉 `X` 再加上 `"null"`）、`type` 從字串變成陣列後驗證要怎麼改。
+- **陷阱**：`Literal[...] | None` 的 enum 要加上 `None`，否則 null 會被 enum 擋掉；`list[str] | None` 允許整個參數是 null，但元素本身還是不能是 null。
 
 ## 2-2 自製 MCP server
 
